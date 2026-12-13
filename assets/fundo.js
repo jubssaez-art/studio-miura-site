@@ -5,8 +5,8 @@
    milhares delas), dobrada pelo vento a cada quadro pela placa de vídeo
    (WebGL). Por cima vêm a neblina que anda e a chuva.
 
-   No canto fica a guerreira: o gatinho do vídeo, recortado, se mexendo
-   (assets/guerreira.webm, com assets/guerreira.png de reserva).
+   No canto fica a guerreira: o gatinho recortado, sozinho
+   (assets/guerreira.png).
 
    Este arquivo é só enfeite: se o aparelho não tiver WebGL, o site funciona
    igual e aparece o fundo parado do estilo.css. Quem pediu menos movimento
@@ -28,59 +28,16 @@
   var parado = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   /* --- A guerreira no canto ----------------------------------------------
-     O vídeo dela toca escondido e cada quadro é copiado para um <canvas>.
-     Assim o navegador não põe botões de vídeo (tela flutuante, avançar)
-     em cima do gatinho. */
+     É uma foto recortada (assets/guerreira.png), só o gatinho, sem fundo.
+     O balanço dela é feito pelo estilo.css, então não engasga nunca. */
   (function guerreira() {
-    function imagem() {
-      var img = document.createElement("img");
-      img.className = "guerreira";
-      img.alt = "";
-      img.setAttribute("aria-hidden", "true");
-      img.src = "assets/guerreira.png";
-      return img;
-    }
-    if (parado) { document.body.insertBefore(imagem(), document.body.firstChild); return; }
-
-    var quadro = document.createElement("canvas");
-    quadro.className = "guerreira";
-    quadro.width = 300; quadro.height = 544;
-    quadro.setAttribute("aria-hidden", "true");
-    var pincel = quadro.getContext("2d");
-
-    var v = document.createElement("video");
-    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
-    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
-    v.setAttribute("aria-hidden", "true"); v.setAttribute("tabindex", "-1");
-    v.setAttribute("disablepictureinpicture", ""); v.setAttribute("disableremoteplayback", "");
-    v.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-9";
-
-    /* reserva: a foto parada, enquanto o vídeo não chega ou se ele falhar */
-    var reserva = new Image();
-    reserva.onload = function () { if (!pintou) { pincel.drawImage(reserva, 0, 0, quadro.width, quadro.height); } };
-    reserva.src = "assets/guerreira.png";
-
-    var pintou = false;
-    function pintar() {
-      if (v.readyState >= 2 && v.videoWidth) {
-        if (quadro.width !== v.videoWidth) { quadro.width = v.videoWidth; quadro.height = v.videoHeight; }
-        pincel.clearRect(0, 0, quadro.width, quadro.height);
-        pincel.drawImage(v, 0, 0);
-        pintou = true;
-      }
-      if (v.requestVideoFrameCallback) { v.requestVideoFrameCallback(pintar); }
-      else { window.requestAnimationFrame(pintar); }
-    }
-
-    v.addEventListener("error", function () {
-      if (v.parentNode) { v.parentNode.removeChild(v); }
-    });
-    v.src = "assets/guerreira.webm";
-    document.body.insertBefore(quadro, document.body.firstChild);
-    document.body.appendChild(v);
-    var tocando = v.play();
-    if (tocando && tocando.catch) { tocando.catch(function () {}); }
-    pintar();
+    var img = document.createElement("img");
+    img.className = "guerreira";
+    img.alt = "";
+    img.setAttribute("aria-hidden", "true");
+    img.decoding = "async";
+    img.src = "assets/guerreira.png";
+    document.body.insertBefore(img, document.body.firstChild);
   }());
 
   /* --- WebGL -------------------------------------------------------------- */

@@ -89,7 +89,7 @@ erro, nada vai ao ar e o site publicado continua o de antes.
 | `assets/estilo.css` | as cores e a aparência |
 | `assets/site.js` | o que monta as páginas a partir do conteúdo |
 | `assets/fundo.js` | o fundo em 3D: o campo de capim ao vento, a neblina e a chuva |
-| `assets/guerreira.webm` e `.png` | o gatinho guerreiro do canto, recortado do vídeo |
+| `assets/guerreira.png` | o gatinho guerreiro do canto, recortado, sem fundo |
 | `video/` | pasta para um vídeo de fundo, se um dia quiser trocar a cena por um (veja o LEIA-ME de lá) |
 | `verificar.mjs` | a conferência do projeto |
 
