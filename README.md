@@ -83,8 +83,14 @@ erro, nada vai ao ar e o site publicado continua o de antes.
 | `index.html` | a capa, com o progresso geral e os cartões das frentes |
 | `sistemas.html` e as outras | uma página por frente |
 | `dados/objetivos.js` | **o conteúdo** — é aqui que você mexe |
+| `rotina.html` | a rotina do dia: horários, metas, checklists, semana, mês e regras |
+| `dados/rotina.js` | **o conteúdo da rotina** — horários, metas e listas |
+| `assets/rotina.js` | o que monta a tela da rotina e guarda o que foi marcado |
 | `assets/estilo.css` | as cores e a aparência |
 | `assets/site.js` | o que monta as páginas a partir do conteúdo |
+| `assets/fundo.js` | o fundo em 3D: o campo de capim ao vento, a neblina e a chuva |
+| `assets/guerreira.webm` e `.png` | o gatinho guerreiro do canto, recortado do vídeo |
+| `video/` | pasta para um vídeo de fundo, se um dia quiser trocar a cena por um (veja o LEIA-ME de lá) |
 | `verificar.mjs` | a conferência do projeto |
 
 As marcações ficam guardadas no próprio aparelho, no navegador. Marcar no

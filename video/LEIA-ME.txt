@@ -1,0 +1,20 @@
+Pasta do vídeo de fundo do site
+===============================
+
+Jogue aqui o vídeo que deve aparecer no fundo do site, com este nome exato:
+
+    fundo.mp4
+
+(Também vale fundo.webm.)
+
+O site acha o arquivo sozinho. O vídeo toca sem som, em repetição, cobrindo
+a tela inteira, em todas as páginas.
+
+Enquanto não houver um arquivo com esse nome aqui, o fundo é a cena
+animada do campo na neblina (assets/fundo.js).
+
+Dicas para o site continuar leve:
+- formato MP4 (H.264), sem faixa de áudio;
+- até uns 15 segundos, de preferência com o fim emendando no começo;
+- 1920x1080 no máximo;
+- arquivo com menos de 10 MB. O GitHub recusa arquivo acima de 100 MB.

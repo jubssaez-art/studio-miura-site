@@ -1,0 +1,26 @@
+{
+  "name": "Studio Miura objetivos",
+  "short_name": "Miura",
+  "description": "Os objetivos e a rotina do Studio Miura.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#a6abb2",
+  "theme_color": "#8f979c",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "assets/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

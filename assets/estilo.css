@@ -1,69 +1,41 @@
 /* ==========================================================================
    Studio Miura objetivos - aparência do site
-   Mesma identidade dos outros painéis, para o conjunto parecer um sistema só.
+   Tema medieval limpo: um campo de capim ao vento e na chuva, em 3D,
+   com a guerreira no canto; vidro claro, aço e ouro.
    As cores ficam todas aqui em cima, em "tokens". Mudou aqui, mudou no site.
+   O tema é um só (claro), porque o campo de fundo é de dia.
    ========================================================================== */
 
-/* --- Cores: tema claro (o padrão) ---------------------------------------- */
 :root {
   color-scheme: light;
 
-  --tinta: #191a22;
-  --papel: #f4f3f7;
-  --cartao: #ffffff;
-  --linha: #d9d7e2;
-  --fraco: #5f5d70;
-  --realce: #c0255f;
-  --realce-fundo: #fbe8ef;
-  --ok: #1a6b4a;
-  --atencao: #8a5a04;
-  --botao-texto: #ffffff;
+  --tinta: #1b222a;
+  --papel: #a6abb2;
+  --cartao: rgba(255, 255, 255, .58);
+  --linha: rgba(27, 34, 42, .16);
+  --fraco: #46515d;
+  --realce: #75510f;
+  --realce-fundo: rgba(196, 148, 52, .2);
+  --ok: #1d6b4a;
+  --atencao: #a52f63;
+  --botao-texto: #1b1508;
 
-  --display: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+  /* O aço e o ouro das letras em relevo. */
+  --aco: linear-gradient(100deg, #39424c 0%, #8996a4 16%, #2b333b 33%, #b2bdc9 50%, #293037 67%, #77838f 84%, #39424c 100%);
+  --ouro: linear-gradient(100deg, #6e4f1c 0%, #dcb462 16%, #8a6524 33%, #f3da9c 50%, #684a18 67%, #c49a48 84%, #6e4f1c 100%);
+  --relevo-aco: drop-shadow(0 -1px 0 rgba(255, 255, 255, .75)) drop-shadow(0 1px 0 #1d2329) drop-shadow(0 2px 0 #14181c) drop-shadow(0 9px 12px rgba(40, 52, 68, .4));
+  --relevo-ouro: drop-shadow(0 -1px 0 rgba(255, 255, 255, .7)) drop-shadow(0 1px 0 #4d3712) drop-shadow(0 2px 0 #36270c) drop-shadow(0 9px 12px rgba(40, 52, 68, .4));
+
+  --display: "Cinzel", "Trajan Pro", "Palatino Linotype", Georgia, serif;
   --corpo: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  --raio: 14px;
-  --raio-pequeno: 9px;
-  --sombra: 0 1px 2px rgba(25, 26, 34, .06), 0 6px 18px rgba(25, 26, 34, .05);
-  --largura: 68rem;
-}
+  --raio: 16px;
+  --raio-pequeno: 11px;
+  --vidro: blur(16px) saturate(1.3);
+  --borda-vidro: rgba(255, 255, 255, .7);
+  --sombra: inset 0 1px 0 rgba(255, 255, 255, .8), 0 1px 2px rgba(40, 52, 68, .1), 0 14px 32px rgba(40, 52, 68, .16);
+  --largura: 54rem;
 
-/* --- Cores: tema escuro quando o aparelho pede ---------------------------- */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-
-    --tinta: #eceaf3;
-    --papel: #15151c;
-    --cartao: #1d1d27;
-    --linha: #32313f;
-    --fraco: #a09eb2;
-    --realce: #ff6f9f;
-    --realce-fundo: #341824;
-    --ok: #63c79b;
-    --atencao: #e0ac4c;
-    --botao-texto: #1a0a12;
-
-    --sombra: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 18px rgba(0, 0, 0, .3);
-  }
-}
-
-/* --- Cores: tema escuro pedido na mão (ganha do de cima) ------------------ */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --tinta: #eceaf3;
-  --papel: #15151c;
-  --cartao: #1d1d27;
-  --linha: #32313f;
-  --fraco: #a09eb2;
-  --realce: #ff6f9f;
-  --realce-fundo: #341824;
-  --ok: #63c79b;
-  --atencao: #e0ac4c;
-  --botao-texto: #1a0a12;
-
-  --sombra: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 18px rgba(0, 0, 0, .3);
 }
 
 /* --- Base ----------------------------------------------------------------- */
@@ -642,4 +614,619 @@ a {
   .miolo { padding: 1.1rem .8rem 2rem; }
   .rodape { padding: 1rem .8rem 1.6rem; }
   .cartoes { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   Tema medieval: fundo, letras em relevo e reflexos.
+   Tudo daqui para baixo é aparência. Apagar este bloco não quebra o site.
+   ========================================================================== */
+
+/* --- O fundo ---------------------------------------------------------------
+   O campo de capim em 3D é desenhado e animado pelo assets/fundo.js, num canvas
+   que cobre a tela inteira (.fundo-cena). O degradê abaixo é só a reserva,
+   para o caso de o JavaScript não rodar.
+   Se um dia existir video/fundo.mp4 (ou fundo.webm), o site.js coloca esse
+   vídeo por cima da cena (.fundo-video). */
+html { background: var(--papel); }
+
+body {
+  background: transparent;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    #9ea3aa 0%, #a7acb0 40%, #8f9a86 46%, #55683e 70%, #2f3c1e 100%);
+}
+
+.fundo-cena,
+.fundo-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.fundo-cena { z-index: -3; }
+
+.fundo-video {
+  z-index: -2;
+  object-fit: cover;
+}
+
+/* --- Letras em relevo, de aço polido, com um brilho que passa ------------- */
+h1, h2, h3 { letter-spacing: .03em; }
+
+.abertura h1,
+.marca,
+.geral-numero {
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: brilho 9s linear infinite;
+}
+
+.abertura h1,
+.marca {
+  background-image: var(--aco);
+}
+
+.abertura h1 {
+  display: inline-block;
+  font-weight: 900;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  filter: var(--relevo-aco);
+  /* O reflexo no "chão", como metal sobre água parada. */
+  -webkit-box-reflect: below -.12em linear-gradient(to bottom, transparent 62%, rgba(255, 255, 255, .3));
+}
+
+.abertura p { margin-top: 1.1rem; }
+
+.marca {
+  font-weight: 900;
+  letter-spacing: .06em;
+  filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, .7)) drop-shadow(0 1px 0 #1d2329);
+}
+
+/* O nome do studio em ouro, dentro da marca de aço. */
+.marca-forte {
+  background: var(--ouro) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: brilho 9s linear infinite;
+}
+
+.geral-numero {
+  background-image: var(--ouro);
+  filter: var(--relevo-ouro);
+  letter-spacing: 0;
+}
+
+@keyframes brilho {
+  from { background-position: 0% 0; }
+  to   { background-position: 200% 0; }
+}
+
+/* --- A página chega uma vez só, subindo da névoa -------------------------- */
+.miolo {
+  padding-top: 2.4rem;
+  animation: chegada .7s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes chegada {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --- Barra do topo: vidro claro ------------------------------------------- */
+.barra {
+  background: rgba(255, 255, 255, .55);
+  border-bottom: 1px solid var(--borda-vidro);
+  box-shadow: 0 8px 24px rgba(40, 52, 68, .1);
+  -webkit-backdrop-filter: var(--vidro);
+  backdrop-filter: var(--vidro);
+}
+
+.menu a:hover { background: rgba(255, 255, 255, .55); }
+
+.menu a[aria-current="page"] {
+  background: rgba(255, 255, 255, .6);
+  box-shadow: inset 0 0 0 1px rgba(117, 81, 15, .35);
+}
+
+/* --- Cartões e passos: placas de vidro que refletem ----------------------- */
+.cartao,
+.passo,
+.filtro,
+.forma-novo input,
+.vazio,
+.aviso {
+  -webkit-backdrop-filter: var(--vidro);
+  backdrop-filter: var(--vidro);
+}
+
+.cartao,
+.passo {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--borda-vidro);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 45%),
+    var(--cartao);
+  box-shadow: var(--sombra);
+}
+
+/* O reflexo que atravessa a placa quando o mouse passa. */
+.cartao::after,
+.passo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .7), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left .7s ease;
+}
+
+.cartao:hover::after,
+.passo:hover::after { left: 120%; }
+
+.cartao {
+  align-items: center;
+  padding: 1.1rem 1.2rem;
+  transition: border-color .2s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.cartao:hover {
+  border-color: #fff;
+  transform: perspective(900px) rotateX(3deg) translateY(-4px);
+  box-shadow: inset 0 1px 0 #fff, 0 22px 44px rgba(40, 52, 68, .26);
+}
+
+.passo { transition: border-color .2s ease; }
+.passo:hover { border-color: #fff; }
+
+.passo[data-estado="feito"] .circulo svg { stroke: #fff; }
+.circulo { border-color: rgba(27, 34, 42, .38); }
+
+/* --- Menos coisa na tela ---------------------------------------------------
+   A capa mostra só o título, o progresso e as frentes. A lista "Depende de
+   você" continua existindo dentro de cada frente, no filtro de mesmo nome.
+   Para a lista voltar à capa, apague a regra logo abaixo. */
+body[data-pagina="index"] .bloco { display: none; }
+
+.cartoes { gap: 1rem; }
+
+/* Onde há mouse, o detalhe só aparece ao passar por cima (ou ao navegar pelo
+   teclado). No celular não existe "passar por cima", então fica à mostra. */
+@media (hover: hover) {
+  .cartao-nota,
+  .cartao-proximo,
+  .passo-detalhe {
+    max-height: 0;
+    margin-top: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height .35s ease, opacity .25s ease, margin-top .35s ease;
+  }
+
+  .cartao:hover .cartao-nota,
+  .cartao:focus-visible .cartao-nota,
+  .cartao:hover .cartao-proximo,
+  .cartao:focus-visible .cartao-proximo,
+  .passo:hover .passo-detalhe,
+  .passo:focus-within .passo-detalhe {
+    max-height: 9rem;
+    opacity: 1;
+  }
+
+  .cartao:hover .cartao-proximo,
+  .cartao:focus-visible .cartao-proximo { margin-top: .45rem; }
+
+  .passo:hover .passo-detalhe,
+  .passo:focus-within .passo-detalhe { margin-top: .15rem; }
+}
+
+/* --- Progresso: ouro com um brilho correndo ------------------------------- */
+.barra-progresso {
+  height: 6px;
+  background: rgba(27, 34, 42, .14);
+}
+
+.barra-progresso span {
+  background: var(--ouro) 0 0 / 200% 100%;
+  animation: brilho 5s linear infinite;
+}
+
+.anel-arco { stroke: #a87a22; }
+.anel-arco.cheio { stroke: var(--ok); }
+
+/* --- Botão: uma chapa de ouro --------------------------------------------- */
+.botao {
+  background: linear-gradient(180deg, #f6dca0 0%, #d9ae5c 48%, #b98a3a 52%, #e2bb6c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 2px 0 #6e5220, 0 8px 16px rgba(40, 52, 68, .25);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+  transition: transform .1s ease, box-shadow .1s ease, filter .15s ease;
+}
+
+.botao:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 0 0 #6e5220, 0 3px 8px rgba(40, 52, 68, .25);
+}
+
+/* Sem vidro fosco, a placa fica mais fechada para o texto continuar legível. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --cartao: rgba(255, 255, 255, .82); }
+  .barra { background: rgba(255, 255, 255, .9); }
+}
+
+/* O texto solto (fora das placas) ganha um halo claro, para continuar
+   legível em cima de qualquer vídeo. */
+.abertura p,
+.geral-conta,
+.bloco-titulo,
+.voltar {
+  color: var(--tinta);
+  text-shadow: 0 0 2px #fff, 0 0 8px rgba(255, 255, 255, .95), 0 0 16px rgba(255, 255, 255, .7);
+}
+
+.rodape { border-top: 0; }
+
+/* O aviso do fim e o rodapé caem em cima do capim escuro: viram plaquinhas
+   de vidro para continuar legíveis. */
+.nota-aparelho,
+.rodape p {
+  display: inline-block;
+  padding: .3rem .75rem;
+  border: 1px solid var(--borda-vidro);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .62);
+  color: var(--tinta);
+  -webkit-backdrop-filter: var(--vidro);
+  backdrop-filter: var(--vidro);
+}
+
+/* --- Sem barra no topo ------------------------------------------------------
+   O menu continua escrito em cada .html (a conferência exige, e serve de
+   reserva), mas não aparece. Anda-se pelo site pelos cartões da capa e pelo
+   "← Início" de cada frente. Para a barra voltar, apague esta regra. */
+.barra { display: none; }
+
+/* --- A capa fechada: só o título e o botão, no meio da tela ---------------- */
+.capa-fechada .rodape { display: none; }
+
+.capa-fechada .miolo {
+  max-width: none;
+  padding: 0 1.2rem;
+}
+
+.entrada {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 1.9rem;
+  text-align: center;
+}
+
+.entrada h1 {
+  font-weight: 900;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  font-size: clamp(1.25rem, 2.5vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: .05em;
+  background: var(--aco) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: var(--relevo-aco);
+  animation: brilho 9s linear infinite;
+  -webkit-box-reflect: below -.14em linear-gradient(to bottom, transparent 58%, rgba(255, 255, 255, .32));
+}
+
+.entrar {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  padding: .6rem 1.9rem;
+  border: 1px solid var(--borda-vidro);
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, 0) 55%),
+    rgba(255, 255, 255, .34);
+  box-shadow: var(--sombra);
+  -webkit-backdrop-filter: var(--vidro);
+  backdrop-filter: var(--vidro);
+  color: var(--tinta);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(.8rem, 1.1vw, .95rem);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+
+.entrar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .8), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left .7s ease;
+}
+
+.entrar:hover::after { left: 125%; }
+
+.entrar:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 1px 0 #fff, 0 22px 44px rgba(20, 28, 38, .35);
+}
+
+/* --- A guerreira: o gatinho do vídeo, de guarda no canto -------------------
+   Fica por cima do campo e por baixo do conteúdo. */
+.guerreira {
+  position: fixed;
+  right: clamp(.4rem, 2.5vw, 2.6rem);
+  bottom: 0;
+  z-index: -1;
+  height: clamp(130px, min(30vh, 38vw), 320px);
+  width: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .25));
+}
+
+/* --- A rotina do dia --------------------------------------------------------
+   A hora na frente de cada linha, o destaque do que vale agora, o contador
+   das metas e as regras. */
+.passo { align-items: center; }
+
+.passo-hora {
+  flex: 0 0 auto;
+  min-width: 3.4rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: .95rem;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--realce);
+}
+
+.passo-simples .passo-hora { min-width: 5.2rem; }
+
+.passo.agora {
+  border-color: #fff;
+  box-shadow: inset 4px 0 0 #a87a22, var(--sombra);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .75) 0%, rgba(255, 255, 255, .2) 60%),
+    rgba(255, 255, 255, .72);
+}
+
+.circulo[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); }
+.circulo[aria-pressed="true"] svg {
+  display: block;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.foco-dia {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  margin-bottom: 1rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid var(--borda-vidro);
+  border-radius: var(--raio);
+  background: rgba(255, 255, 255, .62);
+  box-shadow: var(--sombra);
+  -webkit-backdrop-filter: var(--vidro);
+  backdrop-filter: var(--vidro);
+}
+
+.foco-dia .rotulo {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--fraco);
+}
+
+.foco-dia strong {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: .03em;
+}
+
+.foco-detalhe { color: var(--fraco); font-size: .92rem; }
+
+.nota-rotina {
+  margin-bottom: 1rem;
+  padding: .55rem .9rem;
+  border-radius: var(--raio-pequeno);
+  background: rgba(255, 255, 255, .55);
+  color: var(--tinta);
+  font-size: .88rem;
+  -webkit-backdrop-filter: var(--vidro);
+  backdrop-filter: var(--vidro);
+}
+
+.contador {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.contador-numero {
+  min-width: 3.2rem;
+  text-align: center;
+  font-family: var(--display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.contador-botao {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--linha);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .7);
+  color: var(--tinta);
+  font-family: var(--corpo);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.contador-botao:hover:not(:disabled) { background: #fff; border-color: var(--realce); }
+.contador-botao:disabled { opacity: .35; cursor: default; }
+
+.regras {
+  margin: 0;
+  padding: 1.1rem 1.2rem 1.1rem 2.6rem;
+  border: 1px solid var(--borda-vidro);
+  border-radius: var(--raio);
+  background: rgba(255, 255, 255, .62);
+  box-shadow: var(--sombra);
+  -webkit-backdrop-filter: var(--vidro);
+  backdrop-filter: var(--vidro);
+}
+
+.regras li { padding: .35rem 0; font-weight: 600; }
+.regras li::marker { font-family: var(--display); color: var(--realce); }
+
+@media (max-width: 30rem) {
+  .passo { flex-wrap: wrap; }
+  .contador { margin-left: auto; }
+}
+
+/* --- Tudo um pouco menor ----------------------------------------------------
+   A porcentagem da capa, os cartões e as linhas, para a tela respirar. */
+.geral-numero { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.cartao h3 { font-size: .95rem; }
+.passo { padding: .7rem .9rem; }
+.passo-titulo { font-size: .95rem; }
+.foco-dia strong { font-size: 1rem; }
+
+/* --- A escala geral ---------------------------------------------------------
+   Quase todas as medidas do site são em "rem", então este número encolhe ou
+   aumenta tudo de uma vez: 100% é o tamanho normal do navegador. */
+html { font-size: 85%; }
+body { font-size: 1rem; }
+
+/* ==========================================================================
+   NO CELULAR
+   Letras e botões maiores, tudo em uma coluna, e o menu embaixo, onde o
+   polegar alcança. Vale para telas de até 720px de largura.
+   ========================================================================== */
+@media (max-width: 45rem) {
+  html { font-size: 106%; }
+
+  .miolo { padding: 1.1rem .9rem 1.6rem; }
+  .capa-fechada .miolo { padding: 0 1rem; }
+
+  /* a capa: título e botão grandes */
+  .entrada { gap: 1.7rem; }
+  .entrada h1 { font-size: clamp(1.7rem, 8.6vw, 2.5rem); }
+  .entrar { padding: .95rem 2.6rem; font-size: 1.02rem; }
+
+  .abertura h1 { font-size: clamp(1.55rem, 7.4vw, 2.1rem); }
+  .voltar { padding: .55rem .2rem; font-size: 1rem; }
+
+  /* cartões: um por linha, o cartão inteiro é o botão */
+  .cartoes { grid-template-columns: 1fr; gap: .7rem; }
+  .cartao { padding: 1.05rem 1.1rem; }
+  .cartao h3 { font-size: 1.08rem; }
+  .cartao-abrir { font-size: 1rem; }
+
+  /* as abas e os filtros: uma fila só, que desliza de lado */
+  .filtros {
+    flex-wrap: nowrap;
+    margin: 0 -.9rem 1rem;
+    padding: .15rem .9rem .35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filtros::-webkit-scrollbar { display: none; }
+  .filtro { flex: 0 0 auto; padding: .6rem 1rem; font-size: .98rem; }
+
+  /* as linhas: círculo e contador do tamanho de um dedo */
+  .passo { padding: .85rem .9rem; gap: .75rem; }
+  .passo-titulo { font-size: 1.04rem; }
+  .passo-detalhe { font-size: .93rem; }
+  .passo-hora { min-width: 3.1rem; font-size: 1rem; }
+  .circulo { width: 34px; height: 34px; margin-top: 0; }
+  .circulo svg { width: 19px; height: 19px; }
+  .passo[data-estado="fazendo"] .circulo::after { width: 13px; height: 13px; }
+  .contador-botao { width: 42px; height: 42px; font-size: 1.35rem; }
+  .contador-numero { min-width: 3.4rem; font-size: 1.05rem; }
+  .apagar { width: 40px; height: 40px; font-size: 1.4rem; }
+  .etiqueta { font-size: .8rem; padding: .18rem .6rem; }
+
+  .forma-novo input { padding: .85rem .9rem; font-size: 1.05rem; }
+  .botao { padding: .85rem 1.3rem; font-size: 1.05rem; }
+
+  /* a guerreira fica menor e acima do menu */
+  .guerreira {
+    right: .2rem;
+    bottom: calc(3.9rem + env(safe-area-inset-bottom, 0px));
+    height: clamp(120px, 22vh, 190px);
+    opacity: .96;
+  }
+  .capa-fechada .guerreira { bottom: 0; height: clamp(150px, 30vh, 260px); }
+
+  /* o menu embaixo (some na capa fechada, que é só título e botão) */
+  .barra {
+    display: flex;
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    padding: .4rem .5rem calc(.4rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, .78);
+    border-top: 1px solid var(--borda-vidro);
+    border-bottom: 0;
+    box-shadow: 0 -8px 24px rgba(20, 28, 38, .18);
+    -webkit-backdrop-filter: var(--vidro);
+    backdrop-filter: var(--vidro);
+  }
+  .capa-fechada .barra { display: none; }
+  .barra .marca { display: none; }
+  .menu { justify-content: flex-start; }
+  .menu ul { gap: .3rem; padding: 0; scrollbar-width: none; }
+  .menu ul::-webkit-scrollbar { display: none; }
+  .menu a { padding: .7rem .95rem; font-size: .98rem; }
+
+  .rodape { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
 }

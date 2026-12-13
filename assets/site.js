@@ -295,8 +295,47 @@
      A capa
      ------------------------------------------------------------------ */
 
+  function capaAberta() {
+    return window.location.hash === "#objetivos";
+  }
+
   function montarCapa(miolo) {
     var capa = (dados && dados.capa) ? dados.capa : {};
+
+    /* A capa abre limpa: só o título e um botão. As informações aparecem
+       depois do clique. Quem manda é o fim do endereço: com "#objetivos"
+       a capa está aberta, sem ele está fechada. Assim o botão Voltar do
+       navegador fecha de novo, e as frentes voltam direto para a capa
+       aberta. */
+    var aberta = capaAberta();
+    document.body.classList.toggle("capa-fechada", !aberta);
+
+    if (!aberta) {
+      var entrada = elemento("section", "entrada");
+      entrada.appendChild(elemento("h1", null, capa.titulo || "Studio Miura objetivos"));
+      var entrar = elemento("a", "entrar", capa.botao || "Objetivos");
+      entrar.href = "#objetivos";
+      entrar.setAttribute("data-foco", "entrar");
+      entrada.appendChild(entrar);
+      miolo.appendChild(entrada);
+      return;
+    }
+
+    var fechar = elemento("a", "voltar", "← Fechar");
+    fechar.href = "#";
+    fechar.setAttribute("data-foco", "fechar");
+    fechar.addEventListener("click", function (evento) {
+      /* Tira o "#objetivos" do endereço sem deixar um "#" solto. */
+      evento.preventDefault();
+      focoPendente = "entrar";
+      if (window.history && window.history.pushState) {
+        window.history.pushState(null, "", window.location.pathname + window.location.search);
+        desenhar();
+      } else {
+        window.location.hash = "";
+      }
+    });
+    miolo.appendChild(fechar);
 
     var abertura = elemento("header", "abertura");
     abertura.appendChild(elemento("h1", null, capa.titulo || "Studio Miura objetivos"));
@@ -361,6 +400,8 @@
   function cartaoDeFrente(frente) {
     var passos = passosDe(frente);
     var conta = contar(passos);
+    var daRotina = frente.tipo === "rotina" && window.ROTINA_TELA;
+    if (daRotina) { conta = window.ROTINA_TELA.contagem(); }
 
     var cartao = elemento("a", "cartao");
     cartao.href = frente.pagina;
@@ -377,7 +418,10 @@
     }
 
     var destaque = elemento("p", "cartao-proximo");
-    if (proximo) {
+    if (daRotina) {
+      destaque.appendChild(elemento("span", "rotulo", "Hoje"));
+      destaque.appendChild(document.createTextNode(conta.feito + " de " + conta.total + " do dia feitos"));
+    } else if (proximo) {
       destaque.appendChild(elemento("span", "rotulo", "Próximo passo"));
       destaque.appendChild(document.createTextNode(proximo.titulo));
     } else if (conta.total === 0) {
@@ -410,7 +454,7 @@
 
   function montarFrente(miolo, frente) {
     var voltar = elemento("a", "voltar", "← Início");
-    voltar.href = "index.html";
+    voltar.href = "index.html#objetivos";
     miolo.appendChild(voltar);
 
     var abertura = elemento("header", "abertura");
@@ -473,7 +517,7 @@
 
   function montarMinhaLista(miolo, frente) {
     var voltar = elemento("a", "voltar", "← Início");
-    voltar.href = "index.html";
+    voltar.href = "index.html#objetivos";
     miolo.appendChild(voltar);
 
     var abertura = elemento("header", "abertura");
@@ -563,7 +607,14 @@
         miolo.appendChild(elemento("p", "vazio", "Esta página aponta para uma frente que não existe em dados/objetivos.js."));
         return;
       }
-      if (frente.tipo === "minha") {
+      if (frente.tipo === "rotina") {
+        /* A rotina tem tela própria, em assets/rotina.js. */
+        if (window.ROTINA_TELA) {
+          window.ROTINA_TELA.montar(miolo, frente, { elemento: elemento, anel: anel, redesenhar: desenhar });
+        } else {
+          miolo.appendChild(elemento("p", "aviso", "Não consegui carregar a tela da rotina (assets/rotina.js)."));
+        }
+      } else if (frente.tipo === "minha") {
         montarMinhaLista(miolo, frente);
       } else {
         montarFrente(miolo, frente);
@@ -571,7 +622,9 @@
     }
 
     /* A linha discreta, uma vez por página, porque o dono precisa saber. */
-    miolo.appendChild(elemento("p", "nota-aparelho", "As marcações ficam guardadas neste aparelho."));
+    if (!(pagina === "index" && !capaAberta())) {
+      miolo.appendChild(elemento("p", "nota-aparelho", "As marcações ficam guardadas neste aparelho."));
+    }
 
     /* O aviso de que o aparelho nao deixou guardar, uma vez por pagina. */
     if (falhouGuardar) {
@@ -616,7 +669,51 @@
     }
   }
 
+  /* O vídeo de fundo. É só jogar o arquivo na pasta "video" com o nome
+     fundo.mp4 (ou fundo.webm). Se não houver arquivo, ou se o aparelho pediu
+     menos movimento, não acontece nada e fica o campo desenhado do CSS. */
+  function ligarVideoDeFundo() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+
+    var video = document.createElement("video");
+    video.className = "fundo-video";
+    video.muted = true;
+    video.loop = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("aria-hidden", "true");
+    video.setAttribute("tabindex", "-1");
+
+    var arquivos = [
+      { caminho: "video/fundo.mp4", tipo: "video/mp4" },
+      { caminho: "video/fundo.webm", tipo: "video/webm" }
+    ];
+    var ultima = null;
+    arquivos.forEach(function (arquivo) {
+      var fonte = document.createElement("source");
+      fonte.src = arquivo.caminho;
+      fonte.type = arquivo.tipo;
+      video.appendChild(fonte);
+      ultima = fonte;
+    });
+
+    /* Nenhum dos arquivos abriu: tira o vídeo e fica o campo desenhado. */
+    ultima.addEventListener("error", function () {
+      if (video.parentNode) { video.parentNode.removeChild(video); }
+    });
+
+    /* Só aparece quando já tem imagem, para não piscar preto. */
+    video.style.opacity = "0";
+    video.style.transition = "opacity .6s ease";
+    video.addEventListener("playing", function () { video.style.opacity = "1"; });
+
+    document.body.insertBefore(video, document.body.firstChild);
+  }
+
   function comecar() {
+    ligarVideoDeFundo();
     if (!dados || !Array.isArray(dados.frentes)) {
       var miolo = document.getElementById("conteudo");
       if (miolo) {
@@ -626,6 +723,14 @@
     }
     marcarMenu();
     desenhar();
+    window.addEventListener("hashchange", function () {
+      if (document.body.getAttribute("data-pagina") !== "index") { return; }
+      focoPendente = capaAberta() ? "fechar" : "entrar";
+      desenhar();
+    });
+    window.addEventListener("popstate", function () {
+      if (document.body.getAttribute("data-pagina") === "index") { desenhar(); }
+    });
   }
 
   if (document.readyState === "loading") {

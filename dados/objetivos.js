@@ -47,6 +47,19 @@ window.OBJETIVOS = {
   frentes: [
 
     {
+      /* Esta frente é diferente das outras: é a rotina do dia. O conteúdo
+         dela não fica aqui, fica em dados/rotina.js. Por isso tem
+         "tipo": "rotina" e a lista de passos vazia. Não apague essas linhas. */
+      id: "rotina",
+      titulo: "Rotina do dia",
+      menu: "Rotina",
+      nota: "O dia hora a hora, as metas e os checklists.",
+      pagina: "rotina.html",
+      tipo: "rotina",
+      passos: []
+    },
+
+    {
       id: "sistemas",
       titulo: "Sistemas e acesso",
       menu: "Sistemas",

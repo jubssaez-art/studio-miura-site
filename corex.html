@@ -2,14 +2,22 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CoreX IA - Studio Miura objetivos</title>
 <meta name="description" content="Os objetivos do Studio Miura, por frente de trabalho.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="assets/estilo.css">
+<!-- Para o celular: cor da barra do aparelho e icone na tela inicial. -->
+<meta name="theme-color" content="#8f979c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Miura">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icone-192.png">
+<link rel="apple-touch-icon" href="assets/icone-192.png">
 </head>
 <!-- data-pagina diz ao site.js qual frente mostrar aqui. E o id da frente
      em dados/objetivos.js (ou "index", na capa). -->
@@ -20,6 +28,7 @@
   <nav class="menu" aria-label="Frentes de trabalho">
     <ul>
       <li><a href="index.html">In&iacute;cio</a></li>
+      <li><a href="rotina.html">Rotina</a></li>
       <li><a href="sistemas.html">Sistemas</a></li>
       <li><a href="conteudo.html">Conte&uacute;do</a></li>
       <li><a href="corex.html">CoreX IA</a></li>
@@ -42,5 +51,7 @@
 <!-- Primeiro o conteudo, depois o que monta a tela. Nesta ordem. -->
 <script src="dados/objetivos.js"></script>
 <script src="assets/site.js"></script>
+<!-- O fundo animado. So enfeite: sem ele o site funciona igual. -->
+<script src="assets/fundo.js"></script>
 </body>
 </html>
