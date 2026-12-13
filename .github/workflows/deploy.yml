@@ -1,0 +1,50 @@
+# Publica o site no GitHub Pages a cada commit na branch padrão.
+# Antes de publicar ele roda a conferência (node verificar.mjs). Se ela
+# apontar erro, nada vai ao ar: o site publicado continua o de antes.
+name: Publicar o site
+
+on:
+  push:
+    branches: [main]
+  # Permite publicar na mão pelo botão "Run workflow", na aba Actions.
+  workflow_dispatch:
+
+# Só o necessário para publicar no Pages, nada além disso.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Uma publicação por vez. Não cancela a que já está em andamento, para não
+# deixar o site pela metade.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      # As versões são fixas de propósito, para uma mudança de fora não
+      # alterar o que roda aqui sem aviso.
+      - name: Baixar os arquivos
+        uses: actions/checkout@v4.2.2
+
+      - name: Conferir o projeto antes de publicar
+        run: node verificar.mjs
+
+      - name: Preparar o Pages
+        uses: actions/configure-pages@v5.0.0
+
+      - name: Empacotar a pasta do site
+        uses: actions/upload-pages-artifact@v3.0.1
+        with:
+          # A raiz do projeto: o site é servido direto daqui, sem build.
+          path: .
+
+      - name: Publicar
+        id: publicacao
+        uses: actions/deploy-pages@v4.0.5
