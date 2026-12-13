@@ -179,6 +179,16 @@
 
   /* --- As abas ------------------------------------------------------------ */
   function abaHoje(miolo, hoje) {
+    /* Enquanto os avisos não estiverem ligados neste aparelho, um convite. */
+    var avisosLigados = false;
+    try { avisosLigados = window.localStorage.getItem("miura.avisos.ligado") === "1" && "Notification" in window && Notification.permission === "granted"; } catch (e) { avisosLigados = false; }
+    if (window.MIURA_AVISOS && !avisosLigados) {
+      var convite = el("button", "convite-avisos", "🔔 Receber avisos da rotina neste aparelho");
+      convite.type = "button";
+      convite.addEventListener("click", function () { aba = "lembretes"; redesenhar("aba:lembretes"); });
+      miolo.appendChild(convite);
+    }
+
     var semana = lista("semana");
     var doDia = semana[(hoje.getDay() + 6) % 7];
     if (doDia) {
@@ -341,7 +351,8 @@
     { chave: "listas", nome: "Checklists" },
     { chave: "semana", nome: "Semana" },
     { chave: "mes", nome: "Mês e receita" },
-    { chave: "regras", nome: "Regras" }
+    { chave: "regras", nome: "Regras" },
+    { chave: "lembretes", nome: "Lembretes" }
   ];
 
   /* --- A página ----------------------------------------------------------- */
@@ -397,6 +408,9 @@
     else if (aba === "semana") { abaSemana(miolo, hoje); }
     else if (aba === "mes") { abaMes(miolo, hoje); }
     else if (aba === "regras") { abaRegras(miolo); }
+    else if (aba === "lembretes") {
+      if (window.MIURA_AVISOS) { miolo.appendChild(window.MIURA_AVISOS.painel(el, function () { redesenhar("aba:lembretes"); })); }
+    }
     else { abaHoje(miolo, hoje); }
 
     /* Devolve o foco do teclado para onde ele estava. */

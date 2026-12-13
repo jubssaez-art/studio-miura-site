@@ -91,6 +91,9 @@ erro, nada vai ao ar e o site publicado continua o de antes.
 | `assets/fundo.js` | o fundo em 3D: o campo de capim ao vento, a neblina e a chuva |
 | `assets/guerreira.png` | o gatinho guerreiro do canto, recortado, sem fundo |
 | `video/` | pasta para um vídeo de fundo, se um dia quiser trocar a cena por um (veja o LEIA-ME de lá) |
+| `assets/avisos.js` | os avisos da rotina: notificação na hora de cada item |
+| `sw.js` | o ajudante do navegador que mostra as notificações |
+| `gerar-calendario.mjs` | gera o `rotina.ics` (calendário com alarmes); o GitHub roda sozinho ao publicar |
 | `verificar.mjs` | a conferência do projeto |
 
 As marcações ficam guardadas no próprio aparelho, no navegador. Marcar no

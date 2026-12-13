@@ -1243,3 +1243,48 @@ body { font-size: 1rem; }
 
   .rodape { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* --- Os lembretes (avisos da rotina) ---------------------------------------- */
+.lembretes {
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid var(--borda-vidro);
+  border-radius: var(--raio);
+  background: rgba(255, 255, 255, .64);
+  box-shadow: var(--sombra);
+  -webkit-backdrop-filter: var(--vidro);
+  backdrop-filter: var(--vidro);
+}
+
+.lembretes .bloco-titulo { margin-bottom: .4rem; }
+.lembretes-situacao { margin: 0 0 .8rem; color: var(--tinta); max-width: 60ch; }
+.lembretes-botoes { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+.lembretes-calendario { padding-top: 1rem; border-top: 1px solid var(--linha); }
+.lembretes-calendario .filtro { display: inline-block; text-decoration: none; }
+.lembretes-dica { margin-top: .6rem; color: var(--fraco); font-size: .88rem; max-width: 60ch; }
+
+.convite-avisos {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: .75rem 1rem;
+  border: 1px dashed rgba(117, 81, 15, .55);
+  border-radius: var(--raio-pequeno);
+  background: rgba(255, 255, 255, .6);
+  color: var(--realce);
+  font-family: var(--corpo);
+  font-size: .95rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  -webkit-backdrop-filter: var(--vidro);
+  backdrop-filter: var(--vidro);
+}
+
+.convite-avisos:hover { background: rgba(255, 255, 255, .85); }
+
+@media (max-width: 45rem) {
+  .convite-avisos { padding: .95rem 1rem; font-size: 1.02rem; }
+  .lembretes-botoes .botao,
+  .lembretes-botoes .filtro,
+  .lembretes-calendario .filtro { padding: .85rem 1.2rem; font-size: 1.02rem; }
+}

@@ -39,6 +39,15 @@ window.ROTINA = {
 
   "metas_diarias": [
     {
+      "id": "md-caminhada",
+      "titulo": "Caminhada: 5 voltas",
+      "alvo": 5,
+      "unidade": "voltas",
+      "hora": "07:50",
+      "detalhe": "Toque no + a cada volta. Na quinta, a meta fecha sozinha.",
+      "area": "pessoal"
+    },
+    {
       "id": "md-anuncios-variacoes",
       "titulo": "5 variações de anúncio",
       "alvo": 5,
@@ -97,7 +106,7 @@ window.ROTINA = {
   "rotina_dia_util": [
     { "hora": "07:00", "titulo": "Acordar", "detalhe": "Água antes do celular. Arrumar a cama: a primeira tarefa vencida do dia.", "area": "pessoal" },
     { "hora": "07:20", "titulo": "Café da manhã", "detalhe": "Sentado, sem rede social. 20 minutos.", "area": "pessoal" },
-    { "hora": "07:50", "titulo": "Academia / exercício", "detalhe": "50 minutos. É isso que segura o pique do resto do dia.", "area": "pessoal" },
+    { "hora": "07:50", "titulo": "Caminhada: 5 voltas", "detalhe": "Cinco voltas no seu ritmo, com o celular no bolso. Conte as voltas na meta do dia; terminou a quinta, está feito.", "area": "pessoal" },
     { "hora": "08:40", "titulo": "Banho e pronto para o dia", "detalhe": "", "area": "pessoal" },
     { "hora": "09:00", "titulo": "Anúncios nos grupos do Facebook", "detalhe": "30 minutos, 10 grupos. Horário fixo, todo dia, inclusive quando não der vontade.", "area": "anuncios", "fixo": true },
     { "hora": "09:30", "titulo": "Criar as 5 variações de anúncio", "detalhe": "30 minutos. Usa foto e vídeo que você já gravou.", "area": "anuncios", "fixo": true },
@@ -106,7 +115,7 @@ window.ROTINA = {
     { "hora": "11:00", "titulo": "Abrir o estúdio", "detalhe": "Checklist de abertura: limpeza, esterilização, aparelhos ligados, agenda do dia na mão, confirmar as clientes por WhatsApp.", "area": "estudio" },
     { "hora": "12:00", "titulo": "Almoço", "detalhe": "", "area": "pessoal" },
     { "hora": "13:00", "titulo": "Atendimentos", "detalhe": "Laser, cabelo, sobrancelha, lash. Entre um e outro: gravar um pedaço, mandar foto do resultado pra cliente (ela posta e marca o estúdio).", "area": "estudio" },
-    { "hora": "19:00", "titulo": "Fechar o estúdio", "detalhe": "Checklist de fechamento: limpeza, esterilizar, desligar aparelhos, conferir estoque, separar o que precisa comprar.", "area": "estudio" },
+    { "hora": "18:00", "titulo": "Fechar o estúdio", "detalhe": "Checklist de fechamento: limpeza, esterilizar, desligar aparelhos, conferir estoque, separar o que precisa comprar.", "area": "estudio" },
     { "hora": "19:30", "titulo": "Casa", "detalhe": "Louça, uma área da casa por dia (não a casa inteira num dia só).", "area": "casa" },
     { "hora": "20:00", "titulo": "Anotar o dia", "detalhe": "Números, de onde vieram os clientes, o que ficou pendente.", "area": "organizacao", "fixo": true },
     { "hora": "20:30", "titulo": "Programar o dia seguinte", "detalhe": "Deixar os posts de amanhã prontos e agendados, e a lista do dia escrita. Dormir sabendo o que vai fazer.", "area": "organizacao", "fixo": true },

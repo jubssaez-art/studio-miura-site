@@ -36,6 +36,10 @@ jobs:
       - name: Conferir o projeto antes de publicar
         run: node verificar.mjs
 
+      # O calendario com alarmes (rotina.ics) sai sempre da rotina atual.
+      - name: Gerar o calendario da rotina
+        run: node gerar-calendario.mjs
+
       - name: Preparar o Pages
         uses: actions/configure-pages@v5.0.0
 
