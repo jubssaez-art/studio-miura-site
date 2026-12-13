@@ -211,6 +211,7 @@
       var etiquetas = [];
       if (i === agora && !marcado) { etiquetas.push({ texto: "agora", forte: true }); }
       if (item.fixo) { etiquetas.push({ texto: "horário fixo" }); }
+      var meta = metaDoHorario(item);
       ul.appendChild(linha({
         marcado: marcado,
         agora: i === agora && !marcado,
@@ -219,40 +220,74 @@
         detalhe: item.detalhe,
         etiquetas: etiquetas,
         botao: circulo(marcado, item.hora + " " + item.titulo, "h:" + id, function () {
-          if (marcado) { delete guardado.feitos[id]; } else { guardado.feitos[id] = true; }
-        })
+          if (meta) { definirMeta(meta, marcado ? 0 : alvoDe(meta)); }
+          else if (marcado) { delete guardado.feitos[id]; } else { guardado.feitos[id] = true; }
+        }),
+        ponta: meta ? contadorDe(meta, "h") : null
       }));
     });
     miolo.appendChild(ul);
+  }
+
+  /* Uma meta e um horário com o mesmo título andam juntos: bater a meta
+     marca o horário como feito, e marcar o horário bate a meta. É assim
+     que a caminhada das 19:50 conta as voltas direto na aba Hoje. */
+  function horarioDaMeta(meta) {
+    var achado = null;
+    lista("rotina_dia_util").forEach(function (item, i) {
+      if (!achado && item.titulo === meta.titulo) { achado = idHorario(item, i); }
+    });
+    return achado;
+  }
+
+  function metaDoHorario(item) {
+    var achada = null;
+    lista("metas_diarias").forEach(function (meta) {
+      if (!achada && meta.titulo === item.titulo && alvoDe(meta) > 1) { achada = meta; }
+    });
+    return achada;
+  }
+
+  function definirMeta(meta, valor) {
+    var alvo = alvoDe(meta);
+    guardado.metas[meta.id] = Math.max(0, Math.min(alvo, valor));
+    var id = horarioDaMeta(meta);
+    if (id) {
+      if (guardado.metas[meta.id] >= alvo) { guardado.feitos[id] = true; } else { delete guardado.feitos[id]; }
+    }
+  }
+
+  function contadorDe(meta, lugar) {
+    var alvo = alvoDe(meta);
+    var n = quanto(meta);
+    var contador = el("div", "contador");
+    function passo(sinal, delta, rotulo) {
+      var b = el("button", "contador-botao", sinal);
+      var foco = lugar + sinal + ":" + meta.id;
+      b.type = "button";
+      b.setAttribute("aria-label", rotulo + ": " + meta.titulo);
+      b.setAttribute("data-foco-rotina", foco);
+      b.disabled = (delta < 0 && n <= 0) || (delta > 0 && n >= alvo);
+      b.addEventListener("click", function () {
+        definirMeta(meta, n + delta);
+        gravar();
+        redesenhar(foco);
+      });
+      return b;
+    }
+    contador.appendChild(passo("−", -1, "Tirar um"));
+    var numero = el("span", "contador-numero", n + "/" + alvo);
+    numero.setAttribute("aria-live", "polite");
+    contador.appendChild(numero);
+    contador.appendChild(passo("+", 1, "Somar um"));
+    return contador;
   }
 
   function abaMetas(miolo) {
     var ul = el("ul", "passos");
     lista("metas_diarias").forEach(function (meta) {
       var alvo = alvoDe(meta);
-      var n = quanto(meta);
-      var batida = n >= alvo;
-
-      var contador = el("div", "contador");
-      function passo(sinal, delta, rotulo) {
-        var b = el("button", "contador-botao", sinal);
-        b.type = "button";
-        b.setAttribute("aria-label", rotulo + ": " + meta.titulo);
-        b.setAttribute("data-foco-rotina", "m" + sinal + ":" + meta.id);
-        b.disabled = (delta < 0 && n <= 0) || (delta > 0 && n >= alvo);
-        b.addEventListener("click", function () {
-          guardado.metas[meta.id] = Math.max(0, Math.min(alvo, n + delta));
-          gravar();
-          redesenhar("m" + sinal + ":" + meta.id);
-        });
-        return b;
-      }
-      contador.appendChild(passo("−", -1, "Tirar um"));
-      var numero = el("span", "contador-numero", n + "/" + alvo);
-      numero.setAttribute("aria-live", "polite");
-      contador.appendChild(numero);
-      contador.appendChild(passo("+", 1, "Somar um"));
-
+      var batida = quanto(meta) >= alvo;
       ul.appendChild(linha({
         marcado: batida,
         hora: /^\d/.test(String(meta.hora || "")) ? meta.hora : "",
@@ -260,9 +295,9 @@
         detalhe: meta.detalhe,
         etiquetas: /^\d/.test(String(meta.hora || "")) || !meta.hora ? [] : [{ texto: meta.hora }],
         botao: circulo(batida, meta.titulo, "m:" + meta.id, function () {
-          guardado.metas[meta.id] = batida ? 0 : alvo;
+          definirMeta(meta, batida ? 0 : alvo);
         }),
-        ponta: alvo > 1 ? contador : null
+        ponta: alvo > 1 ? contadorDe(meta, "m") : null
       }));
     });
     miolo.appendChild(ul);

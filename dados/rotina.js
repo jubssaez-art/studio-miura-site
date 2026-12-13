@@ -116,7 +116,7 @@ window.ROTINA = {
     { "hora": "13:00", "titulo": "Atendimentos", "detalhe": "Laser, cabelo, sobrancelha, lash. Entre um e outro: gravar um pedaço, mandar foto do resultado pra cliente (ela posta e marca o estúdio).", "area": "estudio" },
     { "hora": "18:00", "titulo": "Fechar o estúdio", "detalhe": "Checklist de fechamento: limpeza, esterilizar, desligar aparelhos, conferir estoque, separar o que precisa comprar.", "area": "estudio" },
     { "hora": "19:30", "titulo": "Casa", "detalhe": "Louça, uma área da casa por dia (não a casa inteira num dia só).", "area": "casa" },
-    { "hora": "19:50", "titulo": "Caminhada: 5 voltas", "detalhe": "Cinco voltas no seu ritmo, com o celular no bolso. Conte as voltas na meta do dia; terminou a quinta, está feito.", "area": "pessoal" },
+    { "hora": "19:50", "titulo": "Caminhada: 5 voltas", "detalhe": "Cinco voltas no seu ritmo. Toque no + a cada volta, aqui mesmo; na quinta, está feito.", "area": "pessoal" },
     { "hora": "20:30", "titulo": "Anotar o dia", "detalhe": "Números, de onde vieram os clientes, o que ficou pendente.", "area": "organizacao", "fixo": true },
     { "hora": "21:00", "titulo": "Programar o dia seguinte", "detalhe": "Deixar os posts de amanhã prontos e agendados, e a lista do dia escrita. Dormir sabendo o que vai fazer.", "area": "organizacao", "fixo": true },
     { "hora": "21:30", "titulo": "Livre", "detalhe": "Fim do expediente. Descanso também é parte da meta.", "area": "pessoal" }

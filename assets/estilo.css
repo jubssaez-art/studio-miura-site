@@ -1137,8 +1137,10 @@ body[data-pagina="index"] .bloco { display: none; }
 .regras li::marker { font-family: var(--display); color: var(--realce); }
 
 @media (max-width: 30rem) {
+  /* hora e título lado a lado; só o contador desce para a linha de baixo */
   .passo { flex-wrap: wrap; }
-  .contador { margin-left: auto; }
+  .passo-corpo { flex: 1 1 0; }
+  .passo .contador { flex-basis: 100%; justify-content: flex-end; }
 }
 
 /* --- Tudo um pouco menor ----------------------------------------------------
