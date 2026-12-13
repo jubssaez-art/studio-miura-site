@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha lista - Studio Miura objetivos</title>
+<meta name="description" content="Os objetivos do Studio Miura, por frente de trabalho.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<!-- data-pagina diz ao site.js qual frente mostrar aqui. E o id da frente
+     em dados/objetivos.js (ou "index", na capa). -->
+<body data-pagina="minha-lista">
+
+<header class="barra">
+  <a class="marca" href="index.html">Studio <span class="marca-forte">Miura</span> objetivos</a>
+  <nav class="menu" aria-label="Frentes de trabalho">
+    <ul>
+      <li><a href="index.html">In&iacute;cio</a></li>
+      <li><a href="sistemas.html">Sistemas</a></li>
+      <li><a href="conteudo.html">Conte&uacute;do</a></li>
+      <li><a href="corex.html">CoreX IA</a></li>
+      <li><a href="loja.html">Loja</a></li>
+      <li><a href="minha-lista.html">Minha lista</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="miolo" id="conteudo">
+  <noscript>
+    <p class="aviso">Este site precisa de JavaScript para montar a lista de objetivos.</p>
+  </noscript>
+</main>
+
+<footer class="rodape">
+  <p>Studio Miura &middot; <a href="https://corex.art" rel="noopener">corex.art</a></p>
+</footer>
+
+<!-- Primeiro o conteudo, depois o que monta a tela. Nesta ordem. -->
+<script src="dados/objetivos.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
