@@ -402,6 +402,8 @@
     var conta = contar(passos);
     var daRotina = frente.tipo === "rotina" && window.ROTINA_TELA;
     if (daRotina) { conta = window.ROTINA_TELA.contagem(); }
+    var daLista = frente.tipo === "pendencias" && window.PENDENCIAS_TELA;
+    if (daLista) { conta = window.PENDENCIAS_TELA.contagem(); }
 
     var cartao = elemento("a", "cartao");
     cartao.href = frente.pagina;
@@ -421,6 +423,9 @@
     if (daRotina) {
       destaque.appendChild(elemento("span", "rotulo", "Hoje"));
       destaque.appendChild(document.createTextNode(conta.feito + " de " + conta.total + " do dia feitos"));
+    } else if (daLista) {
+      destaque.appendChild(elemento("span", "rotulo", "Esperando você"));
+      destaque.appendChild(document.createTextNode(conta.abertos === 0 ? "Nada esperando você agora" : conta.abertos + (conta.abertos === 1 ? " item" : " itens")));
     } else if (proximo) {
       destaque.appendChild(elemento("span", "rotulo", "Próximo passo"));
       destaque.appendChild(document.createTextNode(proximo.titulo));
@@ -613,6 +618,13 @@
           window.ROTINA_TELA.montar(miolo, frente, { elemento: elemento, anel: anel, redesenhar: desenhar });
         } else {
           miolo.appendChild(elemento("p", "aviso", "Não consegui carregar a tela da rotina (assets/rotina.js)."));
+        }
+      } else if (frente.tipo === "pendencias") {
+        /* O que precisa ser feito tem tela própria, em assets/pendencias.js. */
+        if (window.PENDENCIAS_TELA) {
+          window.PENDENCIAS_TELA.montar(miolo, frente, { elemento: elemento, redesenhar: desenhar });
+        } else {
+          miolo.appendChild(elemento("p", "aviso", "Não consegui carregar a tela do que precisa ser feito (assets/pendencias.js)."));
         }
       } else if (frente.tipo === "minha") {
         montarMinhaLista(miolo, frente);

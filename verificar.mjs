@@ -193,6 +193,64 @@ if (frentes.length > 0) {
 }
 
 /* --------------------------------------------------------------------------
+   1b. A lista do que precisa ser feito (dados/pendencias.js)
+   -------------------------------------------------------------------------- */
+
+secao("O que precisa ser feito (dados/pendencias.js)");
+
+const ESTADOS_PENDENCIA = ["precisa-de-voce", "andando", "esperando", "feito"];
+const QUEM_VALIDO = ["voce", "equipe"];
+const caminhoPendencias = join(RAIZ, "dados", "pendencias.js");
+
+if (!existsSync(caminhoPendencias)) {
+  erro("o arquivo dados/pendencias.js não existe.");
+} else {
+  let pendencias = null;
+  try {
+    const contexto = { window: {} };
+    vm.createContext(contexto);
+    vm.runInContext(ler(caminhoPendencias), contexto, { filename: "pendencias.js" });
+    pendencias = contexto.window.PENDENCIAS;
+  } catch (problema) {
+    erro("dados/pendencias.js tem erro de escrita: " + problema.message);
+  }
+
+  if (pendencias && Array.isArray(pendencias.itens)) {
+    ok("o arquivo carrega sem erro de escrita.");
+    const idsPendencia = new Set();
+    for (const item of pendencias.itens) {
+      if (!item || typeof item.id !== "string" || !item.id) {
+        erro("tem um item sem id em dados/pendencias.js.");
+        continue;
+      }
+      const aqui = "o item '" + item.id + "'";
+      for (const campo of ["titulo", "resumo"]) {
+        if (typeof item[campo] !== "string" || !item[campo]) { erro(aqui + " está sem '" + campo + "'."); }
+      }
+      if (!ESTADOS_PENDENCIA.includes(item.estado)) {
+        erro(aqui + " tem estado '" + item.estado + "'. Só vale " + ESTADOS_PENDENCIA.join(", ") + ".");
+      }
+      if (!QUEM_VALIDO.includes(item.quem)) {
+        erro(aqui + " tem quem '" + item.quem + "'. Só vale 'voce' ou 'equipe'.");
+      }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(item.desde || "")) {
+        erro(aqui + " tem 'desde' fora do formato 2026-12-13.");
+      }
+      if (item.link !== undefined && (typeof item.link !== "string" || item.link.startsWith("/"))) {
+        erro(aqui + " tem um link que não serve: use um endereço que comece com https:// ou o nome de uma página daqui.");
+      }
+      if (idsPendencia.has(item.id)) {
+        erro("o id '" + item.id + "' aparece mais de uma vez em dados/pendencias.js.");
+      }
+      idsPendencia.add(item.id);
+    }
+    ok(pendencias.itens.length + " itens conferidos.");
+  } else if (pendencias !== null) {
+    erro("dados/pendencias.js carregou, mas não definiu window.PENDENCIAS com a lista 'itens'.");
+  }
+}
+
+/* --------------------------------------------------------------------------
    2. Cada frente tem a sua página, e a página aponta para a frente certa
    -------------------------------------------------------------------------- */
 

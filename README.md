@@ -76,6 +76,13 @@ Dê commit e push na branch padrão (`main`). O GitHub publica sozinho: ele roda
 a conferência e, se ela passar, coloca o site no ar. Se a conferência achar
 erro, nada vai ao ar e o site publicado continua o de antes.
 
+## O que precisa ser feito
+
+A página `pendencias.html` mostra o que está aberto e esperando você, com o
+que precisa de você em primeiro lugar. O botão **Já resolvi** só marca no seu
+aparelho: para o item sair da lista, avise no chat, que tira ele de
+`dados/pendencias.js` e publica.
+
 ## Os arquivos
 
 | Arquivo | O que é |
@@ -86,6 +93,9 @@ erro, nada vai ao ar e o site publicado continua o de antes.
 | `rotina.html` | a rotina do dia: horários, metas, checklists, semana, mês e regras |
 | `dados/rotina.js` | **o conteúdo da rotina** — horários, metas e listas |
 | `assets/rotina.js` | o que monta a tela da rotina e guarda o que foi marcado |
+| `pendencias.html` | o que precisa ser feito: o que está aberto e esperando você |
+| `dados/pendencias.js` | **a lista do que precisa ser feito** — quem mexe nela é o chat |
+| `assets/pendencias.js` | o que monta essa lista e guarda o "Já resolvi" deste aparelho |
 | `assets/estilo.css` | as cores e a aparência |
 | `assets/site.js` | o que monta as páginas a partir do conteúdo |
 | `assets/fundo.js` | o fundo em 3D: o campo de capim ao vento, a neblina e a chuva |

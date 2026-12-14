@@ -60,6 +60,19 @@ window.OBJETIVOS = {
     },
 
     {
+      /* Também é diferente: a lista do que está aberto e esperando você.
+         O conteúdo fica em dados/pendencias.js. Por isso tem "tipo":
+         "pendencias" e a lista de passos vazia. Não apague essas linhas. */
+      id: "pendencias",
+      titulo: "O que precisa ser feito",
+      menu: "Precisa fazer",
+      nota: "O que está aberto e esperando você.",
+      pagina: "pendencias.html",
+      tipo: "pendencias",
+      passos: []
+    },
+
+    {
       id: "sistemas",
       titulo: "Sistemas e acesso",
       menu: "Sistemas",
