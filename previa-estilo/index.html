@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Miura objetivos</title>
+<meta name="description" content="Os objetivos do Studio Miura, por frente de trabalho.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Jost:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/estilo.css">
+<script src="assets/tema.js"></script>
+<!-- Tarja da previa: so existe nesta pasta (previa-estilo). Fica fixa no
+     topo e empurra a pagina para baixo na mesma altura, sem cobrir nada. -->
+<style>
+  .tarja-previa { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: 28px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 10px; background: #2b2b2b; color: #f2f2f2; font: 500 12px/1 system-ui, "Segoe UI", sans-serif; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tarja-previa a { color: #f2d27a; text-decoration: underline; }
+  body { padding-top: 28px; }
+</style>
+</head>
+<!-- data-pagina diz ao site.js qual frente mostrar aqui. E o id da frente
+     em dados/objetivos.js (ou "index", na capa). -->
+<body data-pagina="index">
+<div class="tarja-previa" role="note">Pr&eacute;via do estilo novo &mdash; n&atilde;o &eacute; o site no ar <a href="../index.html">voltar ao site</a></div>
+
+<header class="barra">
+  <a class="marca" href="index.html">Studio <span class="marca-forte">Miura</span> objetivos</a>
+  <nav class="menu" aria-label="Frentes de trabalho">
+    <ul>
+      <li><a href="index.html">In&iacute;cio</a></li>
+      <li><a href="sistemas.html">Sistemas</a></li>
+      <li><a href="conteudo.html">Conte&uacute;do</a></li>
+      <li><a href="corex.html">CoreX IA</a></li>
+      <li><a href="loja.html">Loja</a></li>
+      <li><a href="minha-lista.html">Minha lista</a></li>
+    </ul>
+  </nav>
+  <button type="button" class="tocha" id="tocha" aria-label="Trocar entre o campo claro e a sala de armas">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 3c.6 2.2 2.2 3.3 3.2 4.8A5 5 0 1 1 7 12c0-2 1.4-3.3 2.2-4.6.3 1 .8 1.5 1.4 1.8C9.9 7 10.6 4.8 12 3Z" fill="currentColor"></path></svg>
+  </button>
+</header>
+
+<main class="miolo" id="conteudo">
+  <noscript>
+    <p class="aviso">Este site precisa de JavaScript para montar a lista de objetivos.</p>
+  </noscript>
+</main>
+
+<footer class="rodape">
+  <p>Studio Miura &middot; <a href="https://corex.art" rel="noopener">corex.art</a></p>
+</footer>
+
+<!-- Primeiro o conteudo, depois o que monta a tela. Nesta ordem. -->
+<script src="dados/objetivos.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

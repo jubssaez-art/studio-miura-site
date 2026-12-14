@@ -13,7 +13,7 @@
    ========================================================================== */
 
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
-import { join, relative, extname } from "node:path";
+import { join, relative, extname, dirname } from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
@@ -390,7 +390,9 @@ for (const caminho of arquivos) {
     linksConferidos = linksConferidos + 1;
     const semAncora = alvo.split("#")[0].split("?")[0];
     if (!semAncora) { continue; }
-    if (!existsSync(join(RAIZ, semAncora))) {
+    /* O link vale a partir da pasta da própria página, como no navegador:
+       assim uma página dentro de subpasta (a prévia) também é conferida. */
+    if (!existsSync(join(dirname(caminho), semAncora))) {
       erro(pagina + " aponta para '" + alvo + "', que não existe nesta pasta.");
       linksQuebrados = linksQuebrados + 1;
     }
