@@ -83,6 +83,15 @@ que precisa de você em primeiro lugar. O botão **Já resolvi** só marca no se
 aparelho: para o item sair da lista, avise no chat, que tira ele de
 `dados/pendencias.js` e publica.
 
+## Cronograma de postagens
+
+A página `cronograma.html` mostra o que postar em cada um dos 27 dias, a grade
+da semana, os roteiros de story e de reels e as regras, em abas. O botão
+**Marcar como postado** só marca no seu aparelho. O que está entre colchetes,
+como `[n]` ou `[valor]`, é lacuna de propósito: preencha na hora de postar.
+O conteúdo fica em `dados/cronograma.js`. Este projeto é público: valor em
+dinheiro não entra lá.
+
 ## Os arquivos
 
 | Arquivo | O que é |
@@ -96,6 +105,9 @@ aparelho: para o item sair da lista, avise no chat, que tira ele de
 | `pendencias.html` | o que precisa ser feito: o que está aberto e esperando você |
 | `dados/pendencias.js` | **a lista do que precisa ser feito** — quem mexe nela é o chat |
 | `assets/pendencias.js` | o que monta essa lista e guarda o "Já resolvi" deste aparelho |
+| `cronograma.html` | o cronograma de postagens: os 27 dias, a grade, os roteiros e as regras |
+| `dados/cronograma.js` | **o conteúdo do cronograma** — dias, temas, ganchos e roteiros |
+| `assets/cronograma.js` | o que monta o cronograma e guarda o "Marcar como postado" deste aparelho |
 | `assets/estilo.css` | as cores e a aparência |
 | `assets/site.js` | o que monta as páginas a partir do conteúdo |
 | `assets/fundo.js` | o fundo em 3D: o campo de capim ao vento, a neblina e a chuva |

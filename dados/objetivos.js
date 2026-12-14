@@ -73,6 +73,19 @@ window.OBJETIVOS = {
     },
 
     {
+      /* Também é diferente: o cronograma de postagens. O conteúdo fica em
+         dados/cronograma.js. Por isso tem "tipo": "cronograma" e a lista
+         de passos vazia. Não apague essas linhas. */
+      id: "cronograma",
+      titulo: "Cronograma de postagens",
+      menu: "Cronograma",
+      nota: "O que postar em cada dia, a grade da semana e os roteiros.",
+      pagina: "cronograma.html",
+      tipo: "cronograma",
+      passos: []
+    },
+
+    {
       id: "sistemas",
       titulo: "Sistemas e acesso",
       menu: "Sistemas",

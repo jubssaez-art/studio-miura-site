@@ -251,6 +251,56 @@ if (!existsSync(caminhoPendencias)) {
 }
 
 /* --------------------------------------------------------------------------
+   1c. O cronograma de postagens (dados/cronograma.js)
+   -------------------------------------------------------------------------- */
+
+secao("Cronograma de postagens (dados/cronograma.js)");
+
+const caminhoCronograma = join(RAIZ, "dados", "cronograma.js");
+
+if (!existsSync(caminhoCronograma)) {
+  erro("o arquivo dados/cronograma.js não existe.");
+} else {
+  const textoCronograma = ler(caminhoCronograma);
+  let cronograma = null;
+  try {
+    const contexto = { window: {} };
+    vm.createContext(contexto);
+    vm.runInContext(textoCronograma, contexto, { filename: "cronograma.js" });
+    cronograma = contexto.window.CRONOGRAMA;
+  } catch (problema) {
+    erro("dados/cronograma.js tem erro de escrita: " + problema.message);
+  }
+
+  if (cronograma && Array.isArray(cronograma.dias)) {
+    ok("o arquivo carrega sem erro de escrita.");
+    const datas = new Set();
+    for (const dia of cronograma.dias) {
+      const aqui = "o dia '" + (dia && dia.data) + "'";
+      if (!dia || !/^\d{4}-\d{2}-\d{2}$/.test(dia.data || "")) {
+        erro("tem um dia com 'data' fora do formato 2026-12-15 em dados/cronograma.js.");
+        continue;
+      }
+      for (const campo of ["dia", "peca", "tema"]) {
+        if (typeof dia[campo] !== "string" || !dia[campo]) { erro(aqui + " está sem '" + campo + "'."); }
+      }
+      if (datas.has(dia.data)) { erro(aqui + " aparece mais de uma vez: é pela data que o aparelho lembra o que foi postado."); }
+      datas.add(dia.data);
+    }
+    ok(cronograma.dias.length + " dias conferidos, sem data repetida.");
+  } else if (cronograma !== null) {
+    erro("dados/cronograma.js carregou, mas não definiu window.CRONOGRAMA com a lista 'dias'.");
+  }
+
+  /* O projeto é público: o cronograma não leva valor em dinheiro. */
+  if (/R\$/.test(textoCronograma)) {
+    erro("dados/cronograma.js tem valor em dinheiro. Deixe a lacuna [valor] no lugar.");
+  } else {
+    ok("nenhum valor em dinheiro no cronograma.");
+  }
+}
+
+/* --------------------------------------------------------------------------
    2. Cada frente tem a sua página, e a página aponta para a frente certa
    -------------------------------------------------------------------------- */
 

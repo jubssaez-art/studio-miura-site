@@ -1425,3 +1425,211 @@ body { font-size: 1rem; }
   .pendencia-abrir,
   .pendencia-resolvi { flex: 1 1 auto; }
 }
+
+/* --- Cronograma de postagens (cronograma.html) -----------------------------
+   Pensado para o celular: uma coluna, nada de tabela, as abas numa fila só
+   que desliza de lado. */
+.crono-periodo {
+  margin: -.6rem 0 1rem;
+  color: var(--fraco);
+  font-size: .92rem;
+}
+
+/* As abas nunca quebram em duas linhas: deslizam de lado, em qualquer tela. */
+.crono-abas {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.crono-abas::-webkit-scrollbar { display: none; }
+.crono-abas .filtro { flex: 0 0 auto; white-space: nowrap; }
+
+.crono-dica {
+  margin: -.35rem 0 .8rem;
+  color: var(--fraco);
+  font-size: .9rem;
+}
+
+.crono-lista {
+  display: grid;
+  gap: .7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crono-lista-justa { gap: .45rem; }
+
+.crono-dia,
+.crono-horario {
+  min-width: 0;
+  padding: .95rem 1rem;
+  border: 1px solid var(--borda-vidro);
+  border-radius: var(--raio);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 45%),
+    var(--cartao);
+  box-shadow: var(--sombra);
+  -webkit-backdrop-filter: var(--vidro);
+  backdrop-filter: var(--vidro);
+  overflow-wrap: break-word;
+}
+
+.crono-horario { padding: .7rem 1rem; }
+
+.crono-hoje { border-left: 5px solid var(--realce); }
+
+.crono-postado {
+  opacity: .72;
+  border-color: var(--ok);
+  box-shadow: none;
+}
+
+.crono-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem .55rem;
+  margin-bottom: .35rem;
+}
+
+.crono-data { font-weight: 700; }
+
+.crono-tag {
+  padding: .12rem .55rem;
+  border-radius: 999px;
+  background: var(--realce-fundo);
+  color: var(--realce);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.crono-tag-leve {
+  background: transparent;
+  color: var(--fraco);
+  box-shadow: inset 0 0 0 1px var(--linha);
+}
+
+.crono-tag-hoje { background: var(--realce); color: #fff; }
+
+.crono-roteiro,
+.crono-hora {
+  color: var(--fraco);
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.crono-horario .crono-topo { justify-content: space-between; margin: 0; }
+
+.crono-tema {
+  margin: .1rem 0 .25rem;
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.crono-gancho,
+.crono-linha {
+  margin: 0;
+  color: var(--fraco);
+  font-size: .95rem;
+  line-height: 1.45;
+}
+
+.crono-linha + .crono-linha { margin-top: .3rem; }
+
+.crono-rotulo {
+  display: inline-block;
+  margin-right: .4rem;
+  color: var(--tinta);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+/* As lacunas de propósito, como [n] e [valor]: preencher na hora. */
+.lacuna {
+  padding: 0 .25rem;
+  border-radius: 5px;
+  background: var(--realce-fundo);
+  color: var(--atencao);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.crono-marcar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: .75rem;
+  padding: .5rem 1rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-pequeno);
+  background: rgba(255, 255, 255, .55);
+  color: var(--tinta);
+  font-family: var(--corpo);
+  font-size: .98rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.crono-marcar:hover { border-color: var(--tinta); }
+
+.crono-marcar[aria-pressed="true"] {
+  border-color: var(--ok);
+  background: transparent;
+  color: var(--ok);
+}
+
+.crono-nota {
+  margin: 1rem 0 0;
+  padding: .85rem 1rem;
+  border-left: 4px solid var(--realce);
+  border-radius: 0 var(--raio-pequeno) var(--raio-pequeno) 0;
+  background: rgba(255, 255, 255, .62);
+  font-size: .95rem;
+}
+
+.crono-nota p { margin: 0 0 .45rem; }
+.crono-nota p:last-child { margin: 0; }
+
+.crono-conta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.2rem;
+  margin-top: 1rem;
+  color: var(--fraco);
+  font-size: .88rem;
+}
+
+.crono-conta strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--tinta);
+}
+
+.crono-regras {
+  margin: 0;
+  padding: 1rem 1.1rem 1rem 2.4rem;
+  border: 1px solid var(--borda-vidro);
+  border-radius: var(--raio);
+  background: rgba(255, 255, 255, .62);
+  box-shadow: var(--sombra);
+  -webkit-backdrop-filter: var(--vidro);
+  backdrop-filter: var(--vidro);
+}
+
+.crono-regras li { padding: .35rem 0; line-height: 1.45; }
+.crono-regras li::marker { font-family: var(--display); color: var(--realce); }
+.crono-regras b { color: var(--tinta); }
+
+@media (max-width: 30rem) {
+  .crono-marcar { width: 100%; }
+}
