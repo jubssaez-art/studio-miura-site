@@ -155,7 +155,7 @@
     var redesenhar = f.redesenhar;
 
     var voltar = el("a", "voltar", "← Início");
-    voltar.href = "index.html#objetivos";
+    voltar.href = "index.html";
     miolo.appendChild(voltar);
 
     var abertura = el("header", "abertura");

@@ -38,6 +38,7 @@
      teclado, para não perder o lugar quando a tela é redesenhada. */
   var filtroAtual = "tudo";
   var focoPendente = null;
+  var jaDesenhou = false;
 
   /* ------------------------------------------------------------------
      O que fica guardado no aparelho
@@ -183,7 +184,7 @@
     svg.setAttribute("viewBox", "0 0 48 48");
     svg.setAttribute("class", "anel" + (grande ? " anel-grande" : ""));
     svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", feitos + " de " + total + " passos prontos");
+    svg.setAttribute("aria-label", feitos + " de " + total + " batalhas vencidas");
 
     var trilho = svgElemento("circle");
     trilho.setAttribute("class", "anel-trilho");
@@ -266,7 +267,7 @@
 
     etiquetas.appendChild(
       passo.dono === "voce"
-        ? elemento("span", "etiqueta etiqueta-voce", "depende de você")
+        ? elemento("span", "etiqueta etiqueta-voce", "com você")
         : elemento("span", "etiqueta", "eu cuido")
     );
     corpo.appendChild(etiquetas);
@@ -295,47 +296,8 @@
      A capa
      ------------------------------------------------------------------ */
 
-  function capaAberta() {
-    return window.location.hash === "#objetivos";
-  }
-
   function montarCapa(miolo) {
     var capa = (dados && dados.capa) ? dados.capa : {};
-
-    /* A capa abre limpa: só o título e um botão. As informações aparecem
-       depois do clique. Quem manda é o fim do endereço: com "#objetivos"
-       a capa está aberta, sem ele está fechada. Assim o botão Voltar do
-       navegador fecha de novo, e as frentes voltam direto para a capa
-       aberta. */
-    var aberta = capaAberta();
-    document.body.classList.toggle("capa-fechada", !aberta);
-
-    if (!aberta) {
-      var entrada = elemento("section", "entrada");
-      entrada.appendChild(elemento("h1", null, capa.titulo || "Studio Miura objetivos"));
-      var entrar = elemento("a", "entrar", capa.botao || "Objetivos");
-      entrar.href = "#objetivos";
-      entrar.setAttribute("data-foco", "entrar");
-      entrada.appendChild(entrar);
-      miolo.appendChild(entrada);
-      return;
-    }
-
-    var fechar = elemento("a", "voltar", "← Fechar");
-    fechar.href = "#";
-    fechar.setAttribute("data-foco", "fechar");
-    fechar.addEventListener("click", function (evento) {
-      /* Tira o "#objetivos" do endereço sem deixar um "#" solto. */
-      evento.preventDefault();
-      focoPendente = "entrar";
-      if (window.history && window.history.pushState) {
-        window.history.pushState(null, "", window.location.pathname + window.location.search);
-        desenhar();
-      } else {
-        window.location.hash = "";
-      }
-    });
-    miolo.appendChild(fechar);
 
     var abertura = elemento("header", "abertura");
     abertura.appendChild(elemento("h1", null, capa.titulo || "Studio Miura objetivos"));
@@ -348,13 +310,13 @@
     var porcento = conta.total > 0 ? Math.round((conta.feito / conta.total) * 100) : 0;
 
     var geral = elemento("section", "geral");
-    geral.setAttribute("aria-label", "Progresso geral");
+    geral.setAttribute("aria-label", "A campanha");
     geral.appendChild(elemento("p", "geral-numero", porcento + "%"));
     geral.appendChild(elemento(
       "p",
       "geral-conta",
       conta.feito + " de " + conta.total + " passos prontos · " +
-      conta.seus + " dependem de você · " +
+      conta.seus + " com você · " +
       conta.fazendo + " em andamento"
     ));
     var barra = elemento("div", "barra-progresso");
@@ -371,14 +333,14 @@
 
     var bloco = elemento("section", "bloco");
     var titulo = elemento("h2", "bloco-titulo");
-    titulo.appendChild(document.createTextNode("Depende de você"));
+    titulo.appendChild(document.createTextNode("A batalha de agora"));
     if (conta.seus > 0) {
       titulo.appendChild(elemento("span", "contagem", conta.seus + " no total"));
     }
     bloco.appendChild(titulo);
 
     if (seus.length === 0) {
-      bloco.appendChild(elemento("p", "vazio", "Nada depende de você agora."));
+      bloco.appendChild(elemento("p", "vazio", "Nenhuma batalha esperando você agora."));
     } else {
       var lista = elemento("ul", "passos");
       seus.forEach(function (par) {
@@ -390,7 +352,7 @@
 
     /* Um cartão por frente. */
     var cartoes = elemento("section", "cartoes");
-    cartoes.setAttribute("aria-label", "As frentes");
+    cartoes.setAttribute("aria-label", "As campanhas");
     frentes().forEach(function (frente) {
       cartoes.appendChild(cartaoDeFrente(frente));
     });
@@ -400,6 +362,9 @@
   function cartaoDeFrente(frente) {
     var passos = passosDe(frente);
     var conta = contar(passos);
+
+    /* A rotina, o que precisa ser feito e o cronograma não têm passos aqui:
+       cada um conta pela sua própria tela (assets/rotina.js e as outras). */
     var daRotina = frente.tipo === "rotina" && window.ROTINA_TELA;
     if (daRotina) { conta = window.ROTINA_TELA.contagem(); }
     var daLista = frente.tipo === "pendencias" && window.PENDENCIAS_TELA;
@@ -426,23 +391,23 @@
       destaque.appendChild(elemento("span", "rotulo", "Hoje"));
       destaque.appendChild(document.createTextNode(conta.feito + " de " + conta.total + " do dia feitos"));
     } else if (daLista) {
-      destaque.appendChild(elemento("span", "rotulo", "Esperando você"));
-      destaque.appendChild(document.createTextNode(conta.abertos === 0 ? "Nada esperando você agora" : conta.abertos + (conta.abertos === 1 ? " item" : " itens")));
+      destaque.appendChild(elemento("span", "rotulo", "Precisa de você"));
+      destaque.appendChild(document.createTextNode(conta.abertos === 0 ? "Nada esperando você agora" : conta.abertos + (conta.abertos === 1 ? " item aberto" : " itens abertos")));
     } else if (doCronograma) {
       destaque.appendChild(elemento("span", "rotulo", "Postado"));
       destaque.appendChild(document.createTextNode(conta.feito + " de " + conta.total + " peças"));
     } else if (proximo) {
-      destaque.appendChild(elemento("span", "rotulo", "Próximo passo"));
+      destaque.appendChild(elemento("span", "rotulo", "Próxima batalha"));
       destaque.appendChild(document.createTextNode(proximo.titulo));
     } else if (conta.total === 0) {
       destaque.appendChild(elemento("span", "rotulo", "Vazio"));
-      destaque.appendChild(document.createTextNode("Nenhum objetivo escrito ainda"));
+      destaque.appendChild(document.createTextNode("Nenhuma batalha escrita ainda"));
     } else {
       destaque.appendChild(elemento("span", "rotulo", "Pronto"));
-      destaque.appendChild(document.createTextNode("Tudo desta frente está feito"));
+      destaque.appendChild(document.createTextNode("Campanha vencida"));
     }
     corpo.appendChild(destaque);
-    corpo.appendChild(elemento("p", "cartao-abrir", "Abrir →"));
+    corpo.appendChild(elemento("p", "cartao-abrir", "Entrar"));
 
     cartao.appendChild(corpo);
     return cartao;
@@ -452,11 +417,11 @@
      A página de uma frente
      ------------------------------------------------------------------ */
 
-  /* Os filtros. "Depende de você" mostra os que são dele e ainda não
+  /* Os filtros. "Com você" mostra as batalhas que são dele e ainda não
      estão feitos, igual ao bloco da capa. */
   var FILTROS = [
     { chave: "tudo", nome: "Tudo", cabe: function () { return true; } },
-    { chave: "voce", nome: "Depende de você", cabe: function (p) { return p.dono === "voce" && estadoDe(p) !== "feito"; } },
+    { chave: "voce", nome: "Com você", cabe: function (p) { return p.dono === "voce" && estadoDe(p) !== "feito"; } },
     { chave: "fazendo", nome: "Fazendo", cabe: function (p) { return estadoDe(p) === "fazendo"; } },
     { chave: "afazer", nome: "A fazer", cabe: function (p) { return estadoDe(p) === "afazer"; } },
     { chave: "feito", nome: "Feito", cabe: function (p) { return estadoDe(p) === "feito"; } }
@@ -464,7 +429,7 @@
 
   function montarFrente(miolo, frente) {
     var voltar = elemento("a", "voltar", "← Início");
-    voltar.href = "index.html#objetivos";
+    voltar.href = "index.html";
     miolo.appendChild(voltar);
 
     var abertura = elemento("header", "abertura");
@@ -481,7 +446,7 @@
       "p",
       "geral-conta",
       conta.feito + " de " + conta.total + " passos prontos · " +
-      conta.seus + " dependem de você · " +
+      conta.seus + " com você · " +
       conta.fazendo + " em andamento"
     ));
     miolo.appendChild(linha);
@@ -511,7 +476,7 @@
     var mostrados = passos.filter(escolhido.cabe);
 
     if (mostrados.length === 0) {
-      miolo.appendChild(elemento("p", "vazio", "Nenhum passo neste filtro."));
+      miolo.appendChild(elemento("p", "vazio", "Nenhuma batalha neste filtro."));
     } else {
       var lista = elemento("ul", "passos");
       mostrados.forEach(function (passo) {
@@ -527,7 +492,7 @@
 
   function montarMinhaLista(miolo, frente) {
     var voltar = elemento("a", "voltar", "← Início");
-    voltar.href = "index.html#objetivos";
+    voltar.href = "index.html";
     miolo.appendChild(voltar);
 
     var abertura = elemento("header", "abertura");
@@ -545,7 +510,7 @@
     campo.setAttribute("maxlength", "200");
     campo.setAttribute("autocomplete", "off");
 
-    var enviar = elemento("button", "botao", "Adicionar");
+    var enviar = elemento("button", "botao", "Nova batalha");
     enviar.type = "submit";
 
     forma.appendChild(campo);
@@ -569,7 +534,7 @@
 
     var passos = passosDe(frente);
     if (passos.length === 0) {
-      miolo.appendChild(elemento("p", "vazio", "A sua lista está vazia. Escreva o primeiro objetivo aí em cima."));
+      miolo.appendChild(elemento("p", "vazio", "A sua lista está vazia. Declare a primeira batalha aí em cima."));
       return;
     }
 
@@ -646,9 +611,7 @@
     }
 
     /* A linha discreta, uma vez por página, porque o dono precisa saber. */
-    if (!(pagina === "index" && !capaAberta())) {
-      miolo.appendChild(elemento("p", "nota-aparelho", "As marcações ficam guardadas neste aparelho."));
-    }
+    miolo.appendChild(elemento("p", "nota-aparelho", "As marcações ficam guardadas neste aparelho."));
 
     /* O aviso de que o aparelho nao deixou guardar, uma vez por pagina. */
     if (falhouGuardar) {
@@ -659,6 +622,12 @@
 
     var campo = document.getElementById("campo-novo");
     if (campo && textoDigitado) { campo.value = textoDigitado; }
+
+    /* A entrada animada é só na chegada à página. Depois de um toque a tela
+       é redesenhada inteira, e ela não deve subir da névoa de novo a cada
+       marcação (o CSS desliga as entradas com esta classe). */
+    if (jaDesenhou) { document.body.classList.add("redesenhado"); }
+    jaDesenhou = true;
 
     /* Devolve o foco do teclado para onde ele estava. */
     if (focoPendente) {
@@ -693,51 +662,7 @@
     }
   }
 
-  /* O vídeo de fundo. É só jogar o arquivo na pasta "video" com o nome
-     fundo.mp4 (ou fundo.webm). Se não houver arquivo, ou se o aparelho pediu
-     menos movimento, não acontece nada e fica o campo desenhado do CSS. */
-  function ligarVideoDeFundo() {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
-
-    var video = document.createElement("video");
-    video.className = "fundo-video";
-    video.muted = true;
-    video.loop = true;
-    video.autoplay = true;
-    video.playsInline = true;
-    video.setAttribute("muted", "");
-    video.setAttribute("playsinline", "");
-    video.setAttribute("aria-hidden", "true");
-    video.setAttribute("tabindex", "-1");
-
-    var arquivos = [
-      { caminho: "video/fundo.mp4", tipo: "video/mp4" },
-      { caminho: "video/fundo.webm", tipo: "video/webm" }
-    ];
-    var ultima = null;
-    arquivos.forEach(function (arquivo) {
-      var fonte = document.createElement("source");
-      fonte.src = arquivo.caminho;
-      fonte.type = arquivo.tipo;
-      video.appendChild(fonte);
-      ultima = fonte;
-    });
-
-    /* Nenhum dos arquivos abriu: tira o vídeo e fica o campo desenhado. */
-    ultima.addEventListener("error", function () {
-      if (video.parentNode) { video.parentNode.removeChild(video); }
-    });
-
-    /* Só aparece quando já tem imagem, para não piscar preto. */
-    video.style.opacity = "0";
-    video.style.transition = "opacity .6s ease";
-    video.addEventListener("playing", function () { video.style.opacity = "1"; });
-
-    document.body.insertBefore(video, document.body.firstChild);
-  }
-
   function comecar() {
-    ligarVideoDeFundo();
     if (!dados || !Array.isArray(dados.frentes)) {
       var miolo = document.getElementById("conteudo");
       if (miolo) {
@@ -747,14 +672,6 @@
     }
     marcarMenu();
     desenhar();
-    window.addEventListener("hashchange", function () {
-      if (document.body.getAttribute("data-pagina") !== "index") { return; }
-      focoPendente = capaAberta() ? "fechar" : "entrar";
-      desenhar();
-    });
-    window.addEventListener("popstate", function () {
-      if (document.body.getAttribute("data-pagina") === "index") { desenhar(); }
-    });
   }
 
   if (document.readyState === "loading") {

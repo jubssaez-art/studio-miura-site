@@ -1,3 +1,8 @@
+PARADO NO ESTILO NOVO
+O estilo novo do site (campo na névoa e sala de armas) não tem vídeo nem
+cena de fundo. Um arquivo posto aqui hoje não aparece em página nenhuma.
+A pasta ficou para o vídeo poder voltar sem refazer nada.
+
 Pasta do vídeo de fundo do site
 ===============================
 

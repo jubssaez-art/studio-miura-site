@@ -39,8 +39,8 @@ window.OBJETIVOS = {
 
   /* O texto da capa (index.html). */
   capa: {
-    titulo: "Studio Miura objetivos",
-    abertura: "Tudo o que está em andamento, em um lugar só. Marque o que já resolveu."
+    titulo: "A campanha do studio",
+    abertura: "Dezesseis batalhas tomam o studio inteiro. Marque as que já caíram e veja qual é a de agora."
   },
 
   /* As frentes, na ordem em que aparecem no menu e na capa. */

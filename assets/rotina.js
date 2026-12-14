@@ -397,7 +397,7 @@
     var hoje = new Date();
 
     var voltar = el("a", "voltar", "← Início");
-    voltar.href = "index.html#objetivos";
+    voltar.href = "index.html";
     miolo.appendChild(voltar);
 
     if (!rotina || typeof rotina !== "object") {
@@ -425,7 +425,7 @@
       miolo.appendChild(aviso);
     }
 
-    var barra = el("div", "filtros");
+    var barra = el("div", "filtros abas");
     barra.setAttribute("role", "group");
     barra.setAttribute("aria-label", "Partes da rotina");
     ABAS.forEach(function (a) {

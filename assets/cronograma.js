@@ -326,7 +326,7 @@
     var redesenhar = f.redesenhar;
 
     var voltar = el("a", "voltar", "← Início");
-    voltar.href = "index.html#objetivos";
+    voltar.href = "index.html";
     miolo.appendChild(voltar);
 
     var abertura = el("header", "abertura");
@@ -352,7 +352,7 @@
     }
 
     /* As abas: uma fila que desliza de lado no celular. */
-    var barra = el("div", "filtros crono-abas");
+    var barra = el("div", "filtros abas");
     barra.setAttribute("role", "group");
     barra.setAttribute("aria-label", "Partes do cronograma");
     ABAS.forEach(function (aba) {

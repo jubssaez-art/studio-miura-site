@@ -21,6 +21,13 @@ precisa de internet (só as letras bonitas vêm de fora).
 
 Depois de mudar alguma coisa, volte ao navegador e aperte **F5** para ver.
 
+## Claro e escuro
+
+O site tem dois temas: o campo na névoa (claro) e a sala de armas (escuro).
+Ele começa do jeito que o aparelho pede, e o botão da tocha, no canto do
+topo, troca na mão. A escolha fica guardada no aparelho. As cores dos dois
+temas estão no começo de `assets/estilo.css`.
+
 ## Como mudar um texto
 
 Todo o conteúdo do site está num arquivo só:
@@ -54,7 +61,8 @@ Acrescentar uma frente em `dados/objetivos.js` também exige criar o arquivo
 2. Dentro do arquivo novo, troque o `data-pagina="loja"` pelo `id` da frente
    nova, e o texto do `<title>`.
 3. Em **todas** as páginas, acrescente uma linha no bloco `<nav class="menu">`
-   apontando para o arquivo novo, igual às que já estão lá.
+   apontando para o arquivo novo, igual às que já estão lá, na mesma
+   posição em que a frente está em `dados/objetivos.js`.
 
 Depois rode a conferência (abaixo): ela diz na hora se esqueceu algum passo.
 
@@ -66,8 +74,9 @@ No VS Code, abra o terminal (**Terminal → Novo terminal**) e rode:
 node verificar.mjs
 ```
 
-Ele confere o arquivo de conteúdo, os links, o menu de cada página e se nada
-de interno vazou para dentro do projeto. Se estiver tudo certo, ele diz
+Ele confere o arquivo de conteúdo, os links, o menu de cada página (completo
+e na mesma ordem em todas), se cada página carrega a aparência, o tema e a
+tela dela, e se nada de interno vazou para dentro do projeto. Se estiver tudo certo, ele diz
 "Tudo certo. Pode publicar."
 
 ## Como publicar
@@ -108,11 +117,12 @@ dinheiro não entra lá.
 | `cronograma.html` | o cronograma de postagens: os 27 dias, a grade, os roteiros e as regras |
 | `dados/cronograma.js` | **o conteúdo do cronograma** — dias, temas, ganchos e roteiros |
 | `assets/cronograma.js` | o que monta o cronograma e guarda o "Marcar como postado" deste aparelho |
-| `assets/estilo.css` | as cores e a aparência |
+| `assets/estilo.css` | as cores dos dois temas e a aparência |
+| `assets/tema.js` | o botão da tocha: troca entre claro e escuro e lembra a escolha |
 | `assets/site.js` | o que monta as páginas a partir do conteúdo |
-| `assets/fundo.js` | o fundo em 3D: o campo de capim ao vento, a neblina e a chuva |
-| `assets/guerreira.png` | o gatinho guerreiro do canto, recortado, sem fundo |
-| `video/` | pasta para um vídeo de fundo, se um dia quiser trocar a cena por um (veja o LEIA-ME de lá) |
+| `assets/fundo.js` | **parado**: o fundo em 3D do estilo antigo. Nenhuma página carrega ele hoje |
+| `assets/guerreira.png` | **parado**: o gatinho guerreiro do estilo antigo. Nenhuma página mostra ele hoje |
+| `video/` | **parado**: a pasta do vídeo de fundo do estilo antigo (veja o LEIA-ME de lá) |
 | `assets/avisos.js` | os avisos da rotina: notificação na hora de cada item |
 | `sw.js` | o ajudante do navegador que mostra as notificações |
 | `gerar-calendario.mjs` | gera o `rotina.ics` (calendário com alarmes); o GitHub roda sozinho ao publicar |

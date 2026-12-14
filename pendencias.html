@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>O que precisa ser feito · Studio Miura objetivos</title>
+<title>O que precisa ser feito - Studio Miura objetivos</title>
 <meta name="description" content="Os objetivos do Studio Miura, por frente de trabalho.">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Jost:wght@300;400;500;600&amp;display=swap">
 <link rel="stylesheet" href="assets/estilo.css">
+<!-- O tema (claro ou escuro) antes de a pagina aparecer, para nao piscar. -->
+<script src="assets/tema.js"></script>
 <!-- Para o celular: cor da barra do aparelho e icone na tela inicial. -->
-<meta name="theme-color" content="#8f979c">
+<meta name="theme-color" content="#eef2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Miura">
@@ -38,6 +41,9 @@
       <li><a href="minha-lista.html">Minha lista</a></li>
     </ul>
   </nav>
+  <button type="button" class="tocha" id="tocha" aria-label="Trocar entre o campo claro e a sala de armas">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 3c.6 2.2 2.2 3.3 3.2 4.8A5 5 0 1 1 7 12c0-2 1.4-3.3 2.2-4.6.3 1 .8 1.5 1.4 1.8C9.9 7 10.6 4.8 12 3Z" fill="currentColor"></path></svg>
+  </button>
 </header>
 
 <main class="miolo" id="conteudo">
@@ -52,7 +58,7 @@
 
 <!-- Primeiro o conteudo, depois o que monta a tela. Nesta ordem. -->
 <script src="dados/objetivos.js"></script>
-<!-- A rotina, para os avisos continuarem valendo nesta pagina. -->
+<!-- A rotina, para os avisos valerem em todas as paginas. -->
 <script src="dados/rotina.js"></script>
 <!-- O que precisa ser feito: o conteudo e a tela. Antes do site.js. -->
 <script src="dados/pendencias.js"></script>
@@ -60,7 +66,5 @@
 <script src="assets/site.js"></script>
 <!-- Os avisos da rotina (notificacoes no celular e no computador). -->
 <script src="assets/avisos.js"></script>
-<!-- O fundo animado. So enfeite: sem ele o site funciona igual. -->
-<script src="assets/fundo.js"></script>
 </body>
 </html>

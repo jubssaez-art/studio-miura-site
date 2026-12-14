@@ -7,7 +7,8 @@
        node verificar.mjs
 
    Ele confere o arquivo de conteúdo, os links entre as páginas, o menu de
-   cada página e se nada de interno vazou para dentro do projeto. Se algo
+   cada página (completo e na mesma ordem), o que cada página carrega e se
+   nada de interno vazou para dentro do projeto. Se algo
    estiver errado, ele diz o que é e termina com erro (o deploy então não
    publica). Não precisa instalar nada: só o Node.
    ========================================================================== */
@@ -341,6 +342,9 @@ if (existsSync(join(RAIZ, "index.html"))) {
 
 secao("Menu de cada página");
 
+let menusForaDeOrdem = 0;
+const ordemEsperada = ["index.html"].concat(frentes.filter(function (f) { return f && typeof f.pagina === "string"; }).map(function (f) { return f.pagina; }));
+
 for (const pagina of paginasDoSite) {
   const caminho = join(RAIZ, pagina);
   if (!existsSync(caminho)) { continue; }
@@ -356,6 +360,68 @@ for (const pagina of paginasDoSite) {
     ok(pagina + " tem o menu completo.");
   } else {
     erro(pagina + " está sem estes itens no menu: " + faltando.join(", ") + ". Copie o bloco <nav class=\"menu\"> de outra página.");
+  }
+
+  /* A ordem do menu é a mesma em todas as páginas: Início e depois as
+     frentes na ordem de dados/objetivos.js. Assim cada item fica sempre no
+     mesmo lugar, de página em página. */
+  const blocoMenu = /<nav class="menu"[\s\S]*?<\/nav>/.exec(texto);
+  const ordem = blocoMenu ? [...blocoMenu[0].matchAll(/href="([^"]+)"/g)].map(function (a) { return a[1]; }) : [];
+  if (ordem.join(" ") !== ordemEsperada.join(" ")) {
+    menusForaDeOrdem = menusForaDeOrdem + 1;
+    erro(pagina + " tem o menu fora da ordem. O certo é: " + ordemEsperada.join(", ") + ". Copie o bloco <nav class=\"menu\"> de outra página.");
+  }
+}
+
+if (menusForaDeOrdem === 0) {
+  ok("o menu está na mesma ordem em todas as páginas: " + ordemEsperada.length + " itens.");
+}
+
+/* --------------------------------------------------------------------------
+   3b. Cada página carrega a aparência, o tema e o que monta a tela
+   --------------------------------------------------------------------------
+   O que toda página precisa, e o que só as páginas de tela própria (a
+   rotina, o que precisa ser feito e o cronograma) precisam a mais. A capa
+   carrega as três telas, porque os cartões delas contam por elas. A tela
+   própria vem antes do assets/site.js, que é quem chama por ela. */
+
+secao("O que cada página carrega");
+
+const TODA_PAGINA = ["assets/estilo.css", "assets/tema.js", "dados/objetivos.js", "assets/site.js"];
+const DA_TELA = {
+  rotina: ["dados/rotina.js", "assets/rotina.js"],
+  pendencias: ["dados/pendencias.js", "assets/pendencias.js"],
+  cronograma: ["dados/cronograma.js", "assets/cronograma.js"]
+};
+
+for (const pagina of paginasDoSite) {
+  const caminho = join(RAIZ, pagina);
+  if (!existsSync(caminho)) { continue; }
+  const texto = ler(caminho);
+  const carregados = [...texto.matchAll(/(?:href|src)="([^"]+)"/g)].map(function (a) { return a[1]; });
+
+  let precisa = TODA_PAGINA.slice();
+  const frente = frentes.find(function (f) { return f && f.pagina === pagina; });
+  if (pagina === "index.html") {
+    Object.values(DA_TELA).forEach(function (lista) { precisa = precisa.concat(lista); });
+  } else if (frente && DA_TELA[frente.tipo]) {
+    precisa = precisa.concat(DA_TELA[frente.tipo]);
+  }
+
+  const faltam = precisa.filter(function (arquivo) { return !carregados.includes(arquivo); });
+  const posSite = carregados.indexOf("assets/site.js");
+  const depois = precisa.filter(function (arquivo) {
+    return arquivo.endsWith(".js") && arquivo !== "assets/site.js" && carregados.indexOf(arquivo) > posSite;
+  });
+
+  if (faltam.length > 0) {
+    erro(pagina + " não carrega: " + faltam.join(", ") + ".");
+  } else if (depois.length > 0) {
+    erro(pagina + " carrega " + depois.join(", ") + " depois do assets/site.js. Tem que vir antes.");
+  } else if (!texto.includes('id="tocha"')) {
+    erro(pagina + " está sem o botão da tocha, que troca o tema. Copie o <button id=\"tocha\"> de outra página.");
+  } else {
+    ok(pagina + " carrega a aparência, o tema, o conteúdo e a tela" + (precisa.length > TODA_PAGINA.length ? ", com a tela própria antes do site.js." : "."));
   }
 }
 
@@ -387,11 +453,17 @@ for (const caminho of arquivos) {
       continue;
     }
 
+    /* As páginas ficam todas na raiz: nenhum link sai da pasta do site. */
+    if (alvo.startsWith("../")) {
+      erro(pagina + " aponta para '" + alvo + "', fora da pasta do site. As páginas ficam todas na raiz.");
+      linksQuebrados = linksQuebrados + 1;
+      continue;
+    }
+
     linksConferidos = linksConferidos + 1;
     const semAncora = alvo.split("#")[0].split("?")[0];
     if (!semAncora) { continue; }
-    /* O link vale a partir da pasta da própria página, como no navegador:
-       assim uma página dentro de subpasta (a prévia) também é conferida. */
+    /* O link vale a partir da pasta da própria página, como no navegador. */
     if (!existsSync(join(dirname(caminho), semAncora))) {
       erro(pagina + " aponta para '" + alvo + "', que não existe nesta pasta.");
       linksQuebrados = linksQuebrados + 1;
@@ -401,6 +473,21 @@ for (const caminho of arquivos) {
 
 if (linksQuebrados === 0) {
   ok(linksConferidos + " links conferidos: todos relativos e apontando para arquivo que existe.");
+}
+
+/* A prévia do estilo virou o site. Ela não volta como pasta separada: duas
+   cópias do site acabam ficando diferentes uma da outra. */
+const paginasHtml = arquivos.filter(function (c) { return extname(c).toLowerCase() === ".html"; });
+const foraDaRaiz = paginasHtml.filter(function (c) { return dirname(c) !== dirname(join(RAIZ, "index.html")); });
+const comTarja = paginasHtml.filter(function (c) { return ler(c).includes("tarja-previa"); });
+if (existsSync(join(RAIZ, "previa-estilo"))) {
+  erro("a pasta previa-estilo voltou. O estilo dela já é o site: apague a pasta.");
+} else if (foraDaRaiz.length > 0) {
+  erro("tem página fora da raiz: " + foraDaRaiz.map(function (c) { return relative(RAIZ, c).split("\\").join("/"); }).join(", ") + ". As páginas do site ficam todas na raiz.");
+} else if (comTarja.length > 0) {
+  erro("ainda tem tarja de prévia em: " + comTarja.map(function (c) { return relative(RAIZ, c); }).join(", ") + ".");
+} else {
+  ok("nenhuma pasta de prévia, nenhuma tarja de prévia e todas as páginas na raiz.");
 }
 
 /* --------------------------------------------------------------------------
